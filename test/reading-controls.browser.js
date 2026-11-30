@@ -61,6 +61,17 @@ async function main() {
       vscodePreviewPanel: null,
       head: `<link rel="stylesheet" href="${media('reading-controls.css')}">
         <script>
+          // Delay React's first concurrent commit so the reading script runs
+          // first, matching VS Code webview resource-loading order.
+          var NativeMessageChannel = window.MessageChannel;
+          window.MessageChannel = function () {
+            var channel = new NativeMessageChannel();
+            var post = channel.port2.postMessage.bind(channel.port2);
+            channel.port2.postMessage = function (message) {
+              setTimeout(function () { post(message); }, 40);
+            };
+            return channel;
+          };
           window.recordedMessages = [];
           window.acquireVsCodeApi = () => ({
             postMessage: message => {

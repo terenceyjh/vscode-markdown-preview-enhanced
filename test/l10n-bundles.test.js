@@ -46,6 +46,15 @@ suite('l10n bundles', () => {
   const source = bundles.get(sourceName);
   const sourceKeys = Object.keys(source).sort();
 
+  test('the manifest points VS Code to the bundle directory', () => {
+    const manifest = require('../package.json');
+    const bundleDirectory = path.resolve(__dirname, '..', manifest.l10n);
+    assert.ok(fs.statSync(bundleDirectory).isDirectory());
+    assert.ok(
+      fs.existsSync(path.join(bundleDirectory, 'bundle.l10n.zh-cn.json')),
+    );
+  });
+
   test('locale bundles carry the exact key set of the source bundle', () => {
     for (const [name, bundle] of bundles) {
       if (name === sourceName) {

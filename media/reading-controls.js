@@ -87,8 +87,21 @@
   );
   var reset = button(labels.reset, '↺');
   toolbar.append(widthGroup, fontGroup, reset);
-  document.body.prepend(toolbar);
-  document.body.classList.add('mpe-has-reading-controls');
+  function mount() {
+    // Crossnote mounts a concurrent React root on document.body. In a webview
+    // its first commit can happen after this deferred script and remove any
+    // children inserted early. Wait for the preview, and reattach after a
+    // root replacement without observing the Markdown's entire subtree.
+    if (document.querySelector('.crossnote[data-for="preview"]')) {
+      if (toolbar.parentNode !== document.body) {
+        document.body.prepend(toolbar);
+      }
+      document.body.classList.add('mpe-has-reading-controls');
+    }
+  }
+  var mountObserver = new MutationObserver(mount);
+  mountObserver.observe(document.body, { childList: true });
+  mount();
 
   function apply(preserveDraft) {
     document.documentElement.style.setProperty(
