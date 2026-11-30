@@ -47,6 +47,25 @@ The title-bar button and shortcuts also match by **file extension** (`.md`, `.ma
 
 See the [Keybindings](#keybindings) table below for more shortcuts.
 
+### Reading controls
+
+The toolbar at the top of a preview lets you center the document at **20–100%** of the available width. Drag the slider or enter a percentage and press **Enter** (or leave the field). Use **− / +**, or enter a value, to change the font size from **8–48 px**. The **↺** button restores **100% / 16 px**.
+
+Changes take effect immediately and are remembered for other previews and future VS Code sessions. With the table of contents open, the percentage applies to the space beside it. Presentations, printing, and exported documents keep their original layout.
+
+### Developing this fork
+
+Use the Node version in `.tool-versions` for extension compatibility checks and the pnpm version pinned in `package.json`. Corepack selects that pnpm version:
+
+```sh
+corepack pnpm install --frozen-lockfile
+corepack pnpm build
+```
+
+Open this folder in VS Code and press **F5** to launch the **Extension Development Host**, then open a Markdown preview there to try the controls. The existing launch task watches for source changes; reload the development window after rebuilding. The installed Marketplace extension is separate from this development host.
+
+Validation: `corepack pnpm check:all` and `corepack pnpm test:unit`. The reading toolbar also has an offline browser test using a real Crossnote preview: `corepack pnpm test:reading-controls:browser`. It uses the Chromium supplied by `@vscode/test-web`; set `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` if you already have a compatible Chromium executable elsewhere.
+
 ## Privacy
 
 **This extension does not collect, transmit, or share your data with any external service.** The core preview, scroll sync, math typesetting, diagram rendering, and all editor features run entirely on your local machine. No telemetry, no tracking, no phone-home.

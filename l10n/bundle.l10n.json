@@ -65,5 +65,11 @@
   "Side Panel preview is locked to the current file.": "Side Panel preview is locked to the current file.",
   "Side Panel preview is unlocked and will follow the active editor.": "Side Panel preview is unlocked and will follow the active editor.",
   "No Markdown preview open": "No Markdown preview open",
-  "Open a Markdown document or run \"Open Preview in Side Panel\" to view it here.": "Open a Markdown document or run \"Open Preview in Side Panel\" to view it here."
+  "Open a Markdown document or run \"Open Preview in Side Panel\" to view it here.": "Open a Markdown document or run \"Open Preview in Side Panel\" to view it here.",
+  "Reading controls": "Reading controls",
+  "Width": "Width",
+  "Font size": "Font size",
+  "Decrease font size": "Decrease font size",
+  "Increase font size": "Increase font size",
+  "Reset reading settings": "Reset reading settings"
 }

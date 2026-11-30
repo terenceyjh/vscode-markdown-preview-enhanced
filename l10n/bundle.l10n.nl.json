@@ -65,5 +65,11 @@
   "Side Panel preview is locked to the current file.": "Het zijpaneelvoorbeeld is vergrendeld op het huidige bestand.",
   "Side Panel preview is unlocked and will follow the active editor.": "Het zijpaneelvoorbeeld is ontgrendeld en volgt de actieve editor.",
   "No Markdown preview open": "Geen Markdown-voorbeeld geopend",
-  "Open a Markdown document or run \"Open Preview in Side Panel\" to view it here.": "Open een Markdown-document of voer \"Voorbeeld openen in zijpaneel\" uit om het hier te bekijken."
+  "Open a Markdown document or run \"Open Preview in Side Panel\" to view it here.": "Open een Markdown-document of voer \"Voorbeeld openen in zijpaneel\" uit om het hier te bekijken.",
+  "Reading controls": "Leesinstellingen",
+  "Width": "Breedte",
+  "Font size": "Lettergrootte",
+  "Decrease font size": "Lettergrootte verkleinen",
+  "Increase font size": "Lettergrootte vergroten",
+  "Reset reading settings": "Leesinstellingen herstellen"
 }

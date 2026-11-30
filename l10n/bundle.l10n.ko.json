@@ -65,5 +65,11 @@
   "Side Panel preview is locked to the current file.": "측면 패널 미리보기가 현재 파일로 고정되었습니다.",
   "Side Panel preview is unlocked and will follow the active editor.": "측면 패널 미리보기 고정이 해제되어 활성 편집기를 따라갑니다.",
   "No Markdown preview open": "열려 있는 Markdown 미리보기가 없습니다",
-  "Open a Markdown document or run \"Open Preview in Side Panel\" to view it here.": "여기에서 보려면 Markdown 문서를 열거나 \"측면 패널에서 미리보기 열기\"를 실행하세요."
+  "Open a Markdown document or run \"Open Preview in Side Panel\" to view it here.": "여기에서 보려면 Markdown 문서를 열거나 \"측면 패널에서 미리보기 열기\"를 실행하세요.",
+  "Reading controls": "읽기 설정",
+  "Width": "너비",
+  "Font size": "글꼴 크기",
+  "Decrease font size": "글꼴 크기 줄이기",
+  "Increase font size": "글꼴 크기 늘리기",
+  "Reset reading settings": "읽기 설정 초기화"
 }

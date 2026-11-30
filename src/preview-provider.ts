@@ -18,6 +18,10 @@ import { hashBlock, splitMarkdownBlocks } from './markdown-blocks';
 import { renderTaskCheckboxes } from './task-checkbox';
 import NotebooksManager from './notebooks-manager';
 import {
+  getReadingControlsHead,
+  ReadingPreferences,
+} from './preview-reading-controls';
+import {
   getCrossnoteVersion,
   getPreviewMode,
   getWorkspaceFolderUri,
@@ -120,6 +124,7 @@ const WEBVIEW_MESSAGE_COMMANDS: Set<string> = new Set([
   'setCodeBlockTheme',
   'setImageUploader',
   'setPreviewTheme',
+  'setPreviewReadingPreferences',
   'setRevealjsTheme',
   'setZoomLevel',
   'showBacklinks',
@@ -490,6 +495,15 @@ export class PreviewProvider {
     }
   }
 
+  public updateReadingPreferences(preferences: ReadingPreferences) {
+    for (const surface of this.initializedPreviews) {
+      void surface.webview.postMessage({
+        command: 'updateReadingPreferences',
+        preferences,
+      });
+    }
+  }
+
   private addPreviewToMap(sourceUri: Uri, previewSurface: PreviewSurface) {
     let previews = this.previewMaps.get(sourceUri.toString());
     if (!previews) {
@@ -780,6 +794,7 @@ export class PreviewProvider {
         ),
       );
       let head = `<link rel="stylesheet" href="${taskCheckboxCssUri}"><script src="${taskCheckboxJsUri}"></script>`;
+      head += getReadingControlsHead(this.context, surface.webview);
       // Build lightbox head injection when enabled
       if (getMPEConfig<boolean>('enableImageLightbox') ?? true) {
         const lightboxCssUri = surface.webview.asWebviewUri(

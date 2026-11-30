@@ -65,5 +65,11 @@
   "Side Panel preview is locked to the current file.": "Yan panel önbaxışı cari fayla bağlanıb.",
   "Side Panel preview is unlocked and will follow the active editor.": "Yan panel önbaxışının kilidi açılıb və aktiv redaktoru izləyəcək.",
   "No Markdown preview open": "Açıq Markdown önbaxışı yoxdur",
-  "Open a Markdown document or run \"Open Preview in Side Panel\" to view it here.": "Burada görmək üçün bir Markdown sənədi açın və ya \"Önbaxışı yan paneldə aç\" əmrini icra edin."
+  "Open a Markdown document or run \"Open Preview in Side Panel\" to view it here.": "Burada görmək üçün bir Markdown sənədi açın və ya \"Önbaxışı yan paneldə aç\" əmrini icra edin.",
+  "Reading controls": "Oxu idarəetmələri",
+  "Width": "En",
+  "Font size": "Şrift ölçüsü",
+  "Decrease font size": "Şrift ölçüsünü azalt",
+  "Increase font size": "Şrift ölçüsünü artır",
+  "Reset reading settings": "Oxu parametrlərini sıfırla"
 }

@@ -65,5 +65,11 @@
   "Side Panel preview is locked to the current file.": "サイドパネルプレビューは現在のファイルにロックされています。",
   "Side Panel preview is unlocked and will follow the active editor.": "サイドパネルプレビューのロックが解除され、アクティブなエディターに追従します。",
   "No Markdown preview open": "開いている Markdown プレビューはありません",
-  "Open a Markdown document or run \"Open Preview in Side Panel\" to view it here.": "ここに表示するには Markdown ドキュメントを開くか「サイドパネルでプレビューを開く」を実行してください。"
+  "Open a Markdown document or run \"Open Preview in Side Panel\" to view it here.": "ここに表示するには Markdown ドキュメントを開くか「サイドパネルでプレビューを開く」を実行してください。",
+  "Reading controls": "表示設定",
+  "Width": "幅",
+  "Font size": "文字サイズ",
+  "Decrease font size": "文字サイズを小さくする",
+  "Increase font size": "文字サイズを大きくする",
+  "Reset reading settings": "表示設定をリセット"
 }

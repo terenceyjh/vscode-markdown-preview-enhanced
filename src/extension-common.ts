@@ -33,9 +33,15 @@ import NotebooksManager from './notebooks-manager';
 import { PreviewCustomEditorProvider } from './preview-custom-editor-provider';
 import {
   PreviewProvider,
+  getAllPreviewProviders,
   getActivePreviewSourceUri,
   getPreviewUri,
 } from './preview-provider';
+import {
+  mergeReadingPreferences,
+  normalizeReadingPreferences,
+  READING_PREFERENCES_KEY,
+} from './preview-reading-controls';
 import { GraphViewProvider } from './graph-view-provider';
 import {
   SIDE_PANEL_LEGACY_VIEW_ID,
@@ -75,6 +81,31 @@ if (hideDefaultVSCodeMarkdownPreviewButtons) {
 
 export async function initExtensionCommon(context: vscode.ExtensionContext) {
   setAiTranslatorContext(context);
+  let readingPreferences = normalizeReadingPreferences(
+    context.globalState.get(READING_PREFERENCES_KEY),
+  );
+  context.subscriptions.push(
+    vscode.commands.registerCommand(
+      '_crossnote.setPreviewReadingPreferences',
+      async (update: unknown) => {
+        readingPreferences = mergeReadingPreferences(
+          readingPreferences,
+          update,
+        );
+        for (const provider of getAllPreviewProviders()) {
+          provider.updateReadingPreferences(readingPreferences);
+        }
+        try {
+          await context.globalState.update(
+            READING_PREFERENCES_KEY,
+            readingPreferences,
+          );
+        } catch (error) {
+          vscode.window.showErrorMessage(String(error));
+        }
+      },
+    ),
+  );
   const notebooksManager = new NotebooksManager(context);
   try {
     await notebooksManager.updateWorkbenchEditorAssociationsBasedOnPreviewMode();

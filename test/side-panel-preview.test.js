@@ -21,6 +21,7 @@ let bundle;
 let tmpFile;
 let sidePanelRegistration;
 let viewInstance;
+let extensionContext;
 
 suite('side panel markdown preview', function () {
   this.timeout(30000);
@@ -97,7 +98,8 @@ suite('side panel markdown preview', function () {
       }),
     }));
 
-    await bundle.initExtensionCommon(makeExtensionContext());
+    extensionContext = makeExtensionContext();
+    await bundle.initExtensionCommon(extensionContext);
     sidePanelRegistration = recorder.webviewViewProviders.get(
       bundle.SIDE_PANEL_VIEW_ID,
     );
@@ -230,6 +232,29 @@ suite('side panel markdown preview', function () {
   });
 
   suite('SidePanelPreviewProvider lifecycle', function () {
+    test('reading changes persist and reach an open view without reloading its HTML', async function () {
+      await resolveAndOpen('/ws/reading.md', '# Reading');
+      const initialHtml = viewInstance.webview.html;
+      const saved = new Map();
+      extensionContext.globalState.update = async (key, value) => {
+        saved.set(key, value);
+      };
+      const update = recorder.commands.get(
+        '_crossnote.setPreviewReadingPreferences',
+      );
+      await update({ width: 75 });
+      await update({ fontSize: 20 });
+      assert.deepStrictEqual(saved.get('previewReadingPreferences'), {
+        width: 75,
+        fontSize: 20,
+      });
+      assert.deepStrictEqual(viewInstance.postedMessages.at(-1), {
+        command: 'updateReadingPreferences',
+        preferences: { width: 75, fontSize: 20 },
+      });
+      assert.strictEqual(viewInstance.webview.html, initialHtml);
+    });
+
     test('queues unresolved preview, focuses Side Panel without stealing focus, and avoids duplicate split-editor tabs', async function () {
       setConfiguration({
         previewMode: 'Single Preview',

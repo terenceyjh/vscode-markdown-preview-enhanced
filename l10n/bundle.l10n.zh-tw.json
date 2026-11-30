@@ -65,5 +65,11 @@
   "Side Panel preview is locked to the current file.": "側邊面板預覽已鎖定到目前檔案。",
   "Side Panel preview is unlocked and will follow the active editor.": "側邊面板預覽已解鎖，將跟隨作用中的編輯器。",
   "No Markdown preview open": "尚未開啟 Markdown 預覽",
-  "Open a Markdown document or run \"Open Preview in Side Panel\" to view it here.": "開啟 Markdown 文件或執行「在側邊面板中開啟預覽」即可在此檢視。"
+  "Open a Markdown document or run \"Open Preview in Side Panel\" to view it here.": "開啟 Markdown 文件或執行「在側邊面板中開啟預覽」即可在此檢視。",
+  "Reading controls": "閱讀設定",
+  "Width": "寬度",
+  "Font size": "字級",
+  "Decrease font size": "縮小字級",
+  "Increase font size": "放大字級",
+  "Reset reading settings": "重設閱讀設定"
 }

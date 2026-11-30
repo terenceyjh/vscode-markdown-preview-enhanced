@@ -65,5 +65,11 @@
   "Side Panel preview is locked to the current file.": "A pré-visualização do painel lateral está bloqueada no arquivo atual.",
   "Side Panel preview is unlocked and will follow the active editor.": "A pré-visualização do painel lateral está desbloqueada e seguirá o editor ativo.",
   "No Markdown preview open": "Nenhuma pré-visualização Markdown aberta",
-  "Open a Markdown document or run \"Open Preview in Side Panel\" to view it here.": "Abra um documento Markdown ou execute \"Abrir pré-visualização no painel lateral\" para visualizá-lo aqui."
+  "Open a Markdown document or run \"Open Preview in Side Panel\" to view it here.": "Abra um documento Markdown ou execute \"Abrir pré-visualização no painel lateral\" para visualizá-lo aqui.",
+  "Reading controls": "Controles de leitura",
+  "Width": "Largura",
+  "Font size": "Tamanho da fonte",
+  "Decrease font size": "Diminuir tamanho da fonte",
+  "Increase font size": "Aumentar tamanho da fonte",
+  "Reset reading settings": "Redefinir configurações de leitura"
 }
