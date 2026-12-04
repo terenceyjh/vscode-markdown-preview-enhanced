@@ -76,5 +76,9 @@
   "Image zoom": "Zoom de imagen",
   "Close image viewer": "Cerrar visor de imágenes",
   "Fit image to window": "Ajustar imagen a la ventana",
-  "Drag to pan. Ctrl+wheel to zoom.": "Arrastra para desplazar. Ctrl+rueda para ampliar."
+  "Drag to pan. Ctrl+wheel to zoom.": "Arrastra para desplazar. Ctrl+rueda para ampliar.",
+  "Table of contents": "Índice",
+  "Show table of contents": "Mostrar índice",
+  "Hide table of contents": "Ocultar índice",
+  "No headings in this document.": "Este documento no tiene encabezados."
 }

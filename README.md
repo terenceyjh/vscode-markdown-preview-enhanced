@@ -2,7 +2,7 @@
 
 ## Reading and image-viewer enhancements in this fork
 
-This fork adds adjustable preview width and font size, plus an image viewer with 100–800% zoom, Ctrl+wheel zoom, drag-to-pan, and room to bring image edges and corners to the window center.
+This fork adds adjustable preview width and font size, a collapsible heading-based sidebar TOC, and an image viewer with 100–800% zoom, Ctrl+wheel zoom, drag-to-pan, and room to bring image edges and corners to the window center.
 
 The changes are on [`feat/preview-reading-controls`](https://github.com/terenceyjh/vscode-markdown-preview-enhanced/tree/feat/preview-reading-controls). Start with the [中文使用指南](https://github.com/terenceyjh/vscode-markdown-preview-enhanced/blob/feat/preview-reading-controls/README.zh-CN.md), [development and packaging guide](https://github.com/terenceyjh/vscode-markdown-preview-enhanced/blob/feat/preview-reading-controls/DEVELOPMENT.md), or [offline acceptance examples](https://github.com/terenceyjh/vscode-markdown-preview-enhanced/blob/feat/preview-reading-controls/test/markdown/test-lightbox.md).
 

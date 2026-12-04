@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Features
 
+- **Heading-based sidebar TOC from the reading toolbar** — adds an explicit TOC button that shares the original preview sidebar's visibility and width. The outline follows rendered Markdown headings from levels 1–6, including Setext headings, supports folding sections and jumping to duplicate titles separately, and updates with the preview. Heading jumps leave room for the sticky reading toolbar. The Markdown source is unchanged.
+
 - **Inspect image borders in the center of the viewer** — panning now allows every edge and corner to reach the window center, leaving empty space around the image. A long drag still keeps part of the image visible, and reset returns to the fitted view.
 
 - **Zoom and pan images in the preview** — clicking an image still opens a fitted view. A 100–800% zoom slider and Ctrl+wheel zoom let you inspect details, and dragging pans the enlarged image. Use the top-right × or Escape to close, or reset to fit the image again. Image zoom stays separate from preview zoom.

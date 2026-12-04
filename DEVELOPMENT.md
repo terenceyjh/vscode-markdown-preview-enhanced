@@ -126,10 +126,11 @@ pnpm test:reading-controls:browser
 - 正文宽度和字号、数值边界、复位、宿主参数更新、实时 Markdown 更新。
 - 目录侧栏、窄窗口、打印、重新打开和幻灯片模式。
 - 延迟 React 首次渲染时，阅读工具条仍能正常显示。
+- 目录的 1–6 级标题、Setext 标题、跨级缩进、同名标题跳转、章节折叠、实时更新，以及与原有目录按钮同步。
 - 图片初始适配、缩放滑条、Ctrl＋滚轮的鼠标位置锚定，以及与整页缩放隔离。
 - 拖动平移、四边和四角到达窗口中心、大图与小图、窗口缩放、复位、关闭和键盘焦点。
 
-如需保留阅读工具条截图，可设置 `MPE_READING_SCREENSHOT` 为一个可写的 PNG 绝对路径；测试结束时浏览器和临时文件会被清理。
+如需保留阅读工具条或目录截图，可分别设置 `MPE_READING_SCREENSHOT`、`MPE_TOC_SCREENSHOT` 为可写的 PNG 绝对路径；测试结束时浏览器和临时文件会被清理。
 
 ### 手动验收
 
@@ -144,7 +145,7 @@ Windows 下若在测试的清理阶段遇到临时 bundle 文件的 `EPERM` 或 
 | `src/preview-provider.ts`            | 注入阅读与看图资源，并与预览交换消息 |
 | `src/preview-reading-controls.ts`    | 阅读参数默认值、范围校验和 HTML 头部 |
 | `src/extension-common.ts`            | 保存阅读参数，并同步到其他预览       |
-| `media/reading-controls.js` / `.css` | 正文宽度与字号工具条                 |
+| `media/reading-controls.js` / `.css` | 正文宽度与字号工具条、标题侧栏目录   |
 | `media/lightbox.js` / `.css`         | 图片适配、缩放、平移、复位与退出     |
 | `l10n/bundle.l10n*.json`             | 工具条和看图控件的界面翻译           |
 | `test/reading-controls.browser.js`   | 阅读与图片查看的浏览器回归测试       |
@@ -154,6 +155,14 @@ Windows 下若在测试的清理阶段遇到临时 bundle 文件的 `EPERM` 或 
 参数保存在扩展的 `globalState` 中，键名为 `previewReadingPreferences`。默认值为 `{ width: 100, fontSize: 16 }`；这些参数没有额外注册为 VS Code 设置项。
 
 Crossnote 会在 `document.body` 上挂载并发 React root。阅读工具条须等预览节点出现后再挂载，并处理根节点替换；提前插入 body 会在首次渲染时被清除。`media/task-checkbox.js` 已负责缓存并共享 `acquireVsCodeApi`，其他脚本应复用这一入口。
+
+### 标题侧栏目录
+
+顶部目录按钮委托 Crossnote 原有的目录开关，共享其侧栏宽度、展开状态和本地记忆。按钮定位依赖当前固定 Crossnote 版本的 `.topbar` 控件顺序；升级依赖后应运行浏览器回归验证。
+
+目录内容读取预览中已经解析的 `h1`–`h6`，不使用正则扫描 Markdown。这样代码块里的伪标题不会进入目录，也能补齐上游目录遗漏的 Setext 标题。已有标题 ID 保留；没有 ID 的标题只在预览 DOM 中分配不冲突的临时锚点，不改写源文件。正文和原有目录容器更新时，局部 MutationObserver 会刷新目录；目录关闭时停止观察。
+
+章节使用原生 `details` / `summary` 折叠。跳转根据工具条实际高度预留空间，窄窗口换行时仍能看到目标标题。手动验收示例为 `test/markdown/test-toc.md`。
 
 ### 图片查看
 

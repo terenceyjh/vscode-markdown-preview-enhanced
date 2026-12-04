@@ -76,5 +76,9 @@
   "Image zoom": "이미지 확대",
   "Close image viewer": "이미지 뷰어 닫기",
   "Fit image to window": "이미지를 창에 맞추기",
-  "Drag to pan. Ctrl+wheel to zoom.": "드래그하여 이동. Ctrl+휠로 확대/축소."
+  "Drag to pan. Ctrl+wheel to zoom.": "드래그하여 이동. Ctrl+휠로 확대/축소.",
+  "Table of contents": "목차",
+  "Show table of contents": "목차 표시",
+  "Hide table of contents": "목차 숨기기",
+  "No headings in this document.": "이 문서에는 제목이 없습니다."
 }

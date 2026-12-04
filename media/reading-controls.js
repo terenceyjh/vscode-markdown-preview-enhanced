@@ -86,7 +86,190 @@
     increase,
   );
   var reset = button(labels.reset, '↺');
-  toolbar.append(widthGroup, fontGroup, reset);
+  var toc = button(labels.toc, labels.toc);
+  toc.id = 'mpe-reading-toc';
+  toc.classList.add('mpe-reading-toc-button');
+  toc.setAttribute('aria-controls', 'mpe-preview-toc');
+  toc.setAttribute('aria-expanded', 'false');
+  toolbar.append(toc, widthGroup, fontGroup, reset);
+
+  function nativeTocButton() {
+    // Crossnote's pinned preview renders back-to-top, refresh, then TOC.
+    // Delegate visibility to its control so the original button and sidebar
+    // keep the same React-owned state and persistence.
+    return document.querySelector('.topbar > div > div[title]:last-child');
+  }
+
+  var connectedSidebars = new WeakSet();
+  var observedPreview;
+  var observedContent;
+  var tocFrame;
+  var tocSignature;
+  var tocRoot;
+  var generatedHeadingId = 0;
+  var branchStates = new Map();
+  var tocObserver = new MutationObserver(scheduleToc);
+
+  function scheduleToc() {
+    cancelAnimationFrame(tocFrame);
+    tocFrame = requestAnimationFrame(renderToc);
+  }
+
+  function connectToc() {
+    var preview = document.querySelector('.crossnote[data-for="preview"]');
+    var content = document.querySelector('.md-sidebar-toc-content');
+    if (preview !== observedPreview || content !== observedContent) {
+      tocObserver.disconnect();
+      observedPreview = preview;
+      observedContent = content;
+      if (preview) {
+        tocObserver.observe(preview, {
+          childList: true,
+          subtree: true,
+          characterData: true,
+        });
+      }
+      if (content) {
+        tocObserver.observe(content, { childList: true });
+      }
+    }
+    scheduleToc();
+  }
+
+  function rememberBranches() {
+    if (tocRoot) {
+      tocRoot.querySelectorAll('details').forEach(function (branch) {
+        var link = branch.querySelector('summary > a');
+        branchStates.set(link.hash, branch.open);
+      });
+    }
+  }
+
+  function renderToc() {
+    if (!observedPreview || !observedContent) {
+      return;
+    }
+    // Read the renderer's heading elements rather than scanning Markdown text.
+    // Crossnote's own TOC currently omits Setext headings (=== / ---), which
+    // render correctly but have no anchor. Keep existing ATX/custom IDs intact.
+    var headings = Array.from(
+      observedPreview.querySelectorAll('h1, h2, h3, h4, h5, h6'),
+    ).map(function (heading) {
+      if (!heading.id) {
+        var id;
+        do {
+          generatedHeadingId++;
+          id = 'mpe-toc-heading-' + generatedHeadingId;
+        } while (document.getElementById(id));
+        heading.id = id;
+      }
+      return {
+        id: heading.id,
+        level: Number(heading.tagName.slice(1)) - 1,
+        text: heading.textContent.replace(/\s+/g, ' ').trim(),
+      };
+    });
+    var signature = JSON.stringify(headings);
+    if (signature === tocSignature && observedContent.firstChild === tocRoot) {
+      return;
+    }
+    rememberBranches();
+    tocSignature = signature;
+    tocRoot = element('div', 'md-toc');
+    var parents = [{ level: -1, node: tocRoot }];
+    headings.forEach(function (heading, index) {
+      while (parents[parents.length - 1].level >= heading.level) {
+        parents.pop();
+      }
+      var parent = parents[parents.length - 1].node;
+      var hasChildren =
+        index + 1 < headings.length &&
+        headings[index + 1].level > heading.level;
+      var wrapper = element(
+        hasChildren ? 'summary' : 'div',
+        'md-toc-link-wrapper',
+      );
+      wrapper.dataset.level = String(heading.level);
+      var link = element('a', 'md-toc-link', heading.text || '…');
+      link.setAttribute('href', '#' + encodeURIComponent(heading.id));
+      wrapper.appendChild(link);
+      if (hasChildren) {
+        var branch = element('details', 'md-toc-details');
+        branch.open = branchStates.get(link.hash) !== false;
+        branch.appendChild(wrapper);
+        parent.appendChild(branch);
+        parents.push({ level: heading.level, node: branch });
+      } else {
+        parent.appendChild(wrapper);
+      }
+    });
+    if (!headings.length) {
+      tocRoot.appendChild(element('p', 'mpe-toc-empty', labels.emptyToc));
+    }
+    observedContent.replaceChildren(tocRoot);
+  }
+
+  function syncToc() {
+    var expanded = document.body.classList.contains('show-sidebar-toc');
+    toc.disabled = !nativeTocButton();
+    toc.setAttribute('aria-expanded', String(expanded));
+    toc.title = expanded ? labels.hideToc : labels.showToc;
+    var sidebar = document.querySelector('.md-sidebar-toc');
+    if (sidebar) {
+      sidebar.id = 'mpe-preview-toc';
+      sidebar.setAttribute('role', 'navigation');
+      sidebar.setAttribute('aria-label', labels.toc);
+      if (!connectedSidebars.has(sidebar)) {
+        connectedSidebars.add(sidebar);
+        sidebar.addEventListener('click', jumpToHeading, true);
+      }
+    }
+    if (expanded) {
+      connectToc();
+    } else {
+      rememberBranches();
+      tocObserver.disconnect();
+      observedPreview = null;
+      observedContent = null;
+      cancelAnimationFrame(tocFrame);
+    }
+  }
+
+  function jumpToHeading(event) {
+    var link = event.target.closest('a.md-toc-link');
+    if (!link || !link.hash) {
+      return;
+    }
+    var id;
+    try {
+      id = decodeURIComponent(link.hash.slice(1));
+    } catch (_) {
+      return;
+    }
+    var heading = document.getElementById(id);
+    if (heading && heading.closest('.crossnote[data-for="preview"]')) {
+      event.preventDefault();
+      event.stopPropagation();
+      // scroll-margin-top accounts for a wrapped toolbar on narrow windows.
+      heading.scrollIntoView({ block: 'start' });
+    }
+  }
+
+  toc.addEventListener('click', function () {
+    var control = nativeTocButton();
+    if (control) {
+      control.click();
+    }
+  });
+
+  var toolbarResize = new ResizeObserver(function () {
+    document.documentElement.style.setProperty(
+      '--mpe-reading-toolbar-height',
+      toolbar.getBoundingClientRect().height + 'px',
+    );
+  });
+  toolbarResize.observe(toolbar);
+
   function mount() {
     // Crossnote mounts a concurrent React root on document.body. In a webview
     // its first commit can happen after this deferred script and remove any
@@ -96,11 +279,18 @@
       if (toolbar.parentNode !== document.body) {
         document.body.prepend(toolbar);
       }
-      document.body.classList.add('mpe-has-reading-controls');
+      if (!document.body.classList.contains('mpe-has-reading-controls')) {
+        document.body.classList.add('mpe-has-reading-controls');
+      }
+      syncToc();
     }
   }
   var mountObserver = new MutationObserver(mount);
-  mountObserver.observe(document.body, { childList: true });
+  mountObserver.observe(document.body, {
+    childList: true,
+    attributes: true,
+    attributeFilter: ['class'],
+  });
   mount();
 
   function apply(preserveDraft) {

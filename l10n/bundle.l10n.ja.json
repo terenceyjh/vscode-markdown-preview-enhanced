@@ -76,5 +76,9 @@
   "Image zoom": "画像の拡大率",
   "Close image viewer": "画像ビューアーを閉じる",
   "Fit image to window": "画像をウィンドウに合わせる",
-  "Drag to pan. Ctrl+wheel to zoom.": "ドラッグで移動、Ctrl＋ホイールで拡大・縮小。"
+  "Drag to pan. Ctrl+wheel to zoom.": "ドラッグで移動、Ctrl＋ホイールで拡大・縮小。",
+  "Table of contents": "目次",
+  "Show table of contents": "目次を表示",
+  "Hide table of contents": "目次を非表示",
+  "No headings in this document.": "この文書には見出しがありません。"
 }

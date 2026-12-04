@@ -76,5 +76,9 @@
   "Image zoom": "Afbeeldingszoom",
   "Close image viewer": "Afbeeldingsviewer sluiten",
   "Fit image to window": "Afbeelding aan venster aanpassen",
-  "Drag to pan. Ctrl+wheel to zoom.": "Sleep om te verplaatsen. Ctrl+muiswiel om te zoomen."
+  "Drag to pan. Ctrl+wheel to zoom.": "Sleep om te verplaatsen. Ctrl+muiswiel om te zoomen.",
+  "Table of contents": "Inhoudsopgave",
+  "Show table of contents": "Inhoudsopgave tonen",
+  "Hide table of contents": "Inhoudsopgave verbergen",
+  "No headings in this document.": "Dit document bevat geen koppen."
 }

@@ -61,6 +61,10 @@ export function getReadingControlsHead(
     decrease: vscode.l10n.t('Decrease font size'),
     increase: vscode.l10n.t('Increase font size'),
     reset: vscode.l10n.t('Reset reading settings'),
+    toc: vscode.l10n.t('Table of contents'),
+    showToc: vscode.l10n.t('Show table of contents'),
+    hideToc: vscode.l10n.t('Hide table of contents'),
+    emptyToc: vscode.l10n.t('No headings in this document.'),
   };
   const escapeAttribute = (value: string) =>
     value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');

@@ -76,5 +76,9 @@
   "Image zoom": "圖片縮放",
   "Close image viewer": "關閉看圖",
   "Fit image to window": "符合視窗",
-  "Drag to pan. Ctrl+wheel to zoom.": "拖曳圖片平移 · Ctrl＋滾輪縮放"
+  "Drag to pan. Ctrl+wheel to zoom.": "拖曳圖片平移 · Ctrl＋滾輪縮放",
+  "Table of contents": "目錄",
+  "Show table of contents": "顯示目錄",
+  "Hide table of contents": "收合目錄",
+  "No headings in this document.": "本文沒有標題。"
 }

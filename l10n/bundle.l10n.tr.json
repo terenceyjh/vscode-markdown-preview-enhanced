@@ -76,5 +76,9 @@
   "Image zoom": "Görsel yakınlaştırma",
   "Close image viewer": "Görsel görüntüleyiciyi kapat",
   "Fit image to window": "Görseli pencereye sığdır",
-  "Drag to pan. Ctrl+wheel to zoom.": "Taşımak için sürükleyin. Yakınlaştırmak için Ctrl+tekerlek."
+  "Drag to pan. Ctrl+wheel to zoom.": "Taşımak için sürükleyin. Yakınlaştırmak için Ctrl+tekerlek.",
+  "Table of contents": "İçindekiler",
+  "Show table of contents": "İçindekileri göster",
+  "Hide table of contents": "İçindekileri gizle",
+  "No headings in this document.": "Bu belgede başlık yok."
 }

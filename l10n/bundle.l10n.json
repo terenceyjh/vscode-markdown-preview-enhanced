@@ -76,5 +76,9 @@
   "Image zoom": "Image zoom",
   "Close image viewer": "Close image viewer",
   "Fit image to window": "Fit image to window",
-  "Drag to pan. Ctrl+wheel to zoom.": "Drag to pan. Ctrl+wheel to zoom."
+  "Drag to pan. Ctrl+wheel to zoom.": "Drag to pan. Ctrl+wheel to zoom.",
+  "Table of contents": "Table of contents",
+  "Show table of contents": "Show table of contents",
+  "Hide table of contents": "Hide table of contents",
+  "No headings in this document.": "No headings in this document."
 }

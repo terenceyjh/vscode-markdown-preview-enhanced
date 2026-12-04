@@ -76,5 +76,9 @@
   "Image zoom": "Şəklin miqyası",
   "Close image viewer": "Şəkil görünüşünü bağla",
   "Fit image to window": "Şəkli pəncərəyə sığdır",
-  "Drag to pan. Ctrl+wheel to zoom.": "Sürüşdürmək üçün dartın. Miqyas üçün Ctrl+təkər."
+  "Drag to pan. Ctrl+wheel to zoom.": "Sürüşdürmək üçün dartın. Miqyas üçün Ctrl+təkər.",
+  "Table of contents": "Mündəricat",
+  "Show table of contents": "Mündəricatı göstər",
+  "Hide table of contents": "Mündəricatı gizlət",
+  "No headings in this document.": "Bu sənəddə başlıq yoxdur."
 }

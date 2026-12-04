@@ -71,12 +71,52 @@
   cursor: default;
 }
 
+.mpe-reading-controls .mpe-reading-toc-button {
+  padding: 0 8px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.mpe-reading-controls .mpe-reading-toc-button[aria-expanded='true'] {
+  background: var(--vscode-toolbar-activeBackground, #007acc22);
+  border-color: var(--vscode-focusBorder, #007acc);
+}
+
+.mpe-toc-empty {
+  padding: 8px 16px;
+  text-align: center;
+  opacity: 0.7;
+}
+
 .mpe-reading-controls :is(input, button):focus-visible {
   outline: 2px solid var(--vscode-focusBorder, #007acc);
   outline-offset: 1px;
 }
 
 @media screen {
+  body.mpe-has-reading-controls .topbar {
+    top: var(--mpe-reading-toolbar-height, 43px);
+    right: 0;
+    width: auto;
+  }
+
+  body.mpe-has-reading-controls.show-sidebar-toc .md-sidebar-toc {
+    top: var(--mpe-reading-toolbar-height, 43px);
+    height: calc(100% - var(--mpe-reading-toolbar-height, 43px));
+  }
+
+  body.mpe-has-reading-controls.show-sidebar-toc
+    .md-sidebar-toc
+    .md-sidebar-toc-content {
+    padding-top: 44px;
+  }
+
+  body.mpe-has-reading-controls
+    .crossnote[data-for='preview']
+    :is(h1, h2, h3, h4, h5, h6) {
+    scroll-margin-top: calc(var(--mpe-reading-toolbar-height, 43px) + 12px);
+  }
+
   body.mpe-has-reading-controls:not([data-presentation-mode])
     .crossnote[data-for='preview'] {
     box-sizing: border-box;
@@ -101,7 +141,8 @@
 }
 
 @media print {
-  .mpe-reading-controls {
+  .mpe-reading-controls,
+  body.mpe-has-reading-controls .md-sidebar-toc {
     display: none !important;
   }
 }

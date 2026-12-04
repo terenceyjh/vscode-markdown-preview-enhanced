@@ -66,8 +66,15 @@ async function main() {
       decrease: '减小字号',
       increase: '增大字号',
       reset: '重置阅读设置',
+      toc: '目录',
+      showToc: '显示目录',
+      hideToc: '收起目录',
+      emptyToc: '本文没有标题。',
     }).replace(/"/g, '&quot;');
     const engine = notebook.getNoteMarkdownEngine(sourcePath);
+    const { tocHTML: initialToc } = await engine.parseMD(markdown, {
+      isForPreview: true,
+    });
     let html = await engine.generateHTMLTemplateForPreview({
       inputString: markdown,
       config: { sourceUri: pathToFileURL(sourcePath).href, isVSCode: true },
@@ -100,7 +107,7 @@ async function main() {
                     totalLineCount: ${markdown.split('\n').length},
                     sourceScheme: 'file',
                     markdown: ${JSON.stringify(markdown)},
-                    tocHTML: '',
+                    tocHTML: ${JSON.stringify(initialToc)},
                     yamlConfig: {}
                   }
                 })), 0);
@@ -294,6 +301,7 @@ async function main() {
     if (process.env.MPE_READING_SCREENSHOT) {
       await page.screenshot({ path: process.env.MPE_READING_SCREENSHOT });
     }
+    await testTableOfContents(page, engine, sourcePath);
     await testImageViewer(page, preview);
     // Presentation documents skip the toolbar entirely.
     await page.setContent(
@@ -305,7 +313,7 @@ async function main() {
     assert.strictEqual(await page.locator('.mpe-reading-controls').count(), 0);
     assert.deepStrictEqual(pageErrors, [], 'unexpected webview script errors');
     console.log(
-      'Passed real Crossnote preview: reading controls, image zoom/pan, Ctrl+wheel isolation, close/reset, narrow layout, print, reload and presentation.',
+      'Passed real Crossnote preview: reading controls, heading-based sidebar TOC, image zoom/pan, Ctrl+wheel isolation, close/reset, narrow layout, print, reload and presentation.',
     );
   } finally {
     if (browser) {
@@ -313,6 +321,158 @@ async function main() {
     }
     fs.rmSync(tempDir, { recursive: true, force: true });
   }
+}
+
+async function testTableOfContents(page, engine, sourcePath) {
+  const toggle = page.getByRole('button', { name: '目录', exact: true });
+  const sidebar = page.getByRole('navigation', { name: '目录', exact: true });
+  await toggle.click();
+  await sidebar.waitFor({ state: 'visible' });
+  await sidebar.getByRole('link', { name: '阅读体验', exact: true }).waitFor();
+  assert.strictEqual(await toggle.getAttribute('aria-expanded'), 'true');
+
+  async function update(markdown) {
+    const { html, tocHTML } = await engine.parseMD(markdown, {
+      isForPreview: true,
+    });
+    await page.evaluate(
+      (data) => {
+        window.dispatchEvent(new MessageEvent('message', { data }));
+      },
+      {
+        command: 'updateHtml',
+        sourceUri: pathToFileURL(sourcePath).href,
+        sourceScheme: 'file',
+        totalLineCount: markdown.split('\n').length,
+        html,
+        tocHTML,
+        markdown,
+        yamlConfig: {},
+      },
+    );
+  }
+
+  await update(
+    [
+      '# 一级标题',
+      '## 二级标题',
+      '### 三级标题',
+      '#### 四级标题',
+      '##### 五级标题',
+      '###### 六级标题',
+      '## 新的二级',
+      '#### 跨级标题',
+      'Setext 一级\n===========',
+      'Setext 二级\n-----------',
+      '```markdown\n# 代码中的假标题\n```',
+      '## 重复标题',
+      '正文。',
+      '## 重复标题',
+      ...Array.from({ length: 40 }, () => '为跳转测试留出足够的正文。'),
+    ].join('\n\n'),
+  );
+  await sidebar.getByRole('link', { name: '六级标题', exact: true }).waitFor();
+  for (const [name, level] of [
+    ['一级标题', 0],
+    ['二级标题', 1],
+    ['三级标题', 2],
+    ['四级标题', 3],
+    ['五级标题', 4],
+    ['六级标题', 5],
+    ['跨级标题', 3],
+    ['Setext 一级', 0],
+    ['Setext 二级', 1],
+  ]) {
+    const link = sidebar.getByRole('link', { name, exact: true });
+    assert.strictEqual(
+      await link.evaluate((el) => el.parentElement.dataset.level),
+      String(level),
+      name + ' preserves its Markdown heading level',
+    );
+  }
+  assert.strictEqual(
+    await sidebar.getByRole('link', { name: '代码中的假标题' }).count(),
+    0,
+  );
+  const repeated = sidebar.getByRole('link', {
+    name: '重复标题',
+    exact: true,
+  });
+  assert.strictEqual(await repeated.count(), 2);
+  assert.notStrictEqual(
+    await repeated.nth(0).getAttribute('href'),
+    await repeated.nth(1).getAttribute('href'),
+    'duplicate headings keep distinct renderer-generated anchors',
+  );
+  if (process.env.MPE_TOC_SCREENSHOT) {
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.screenshot({ path: process.env.MPE_TOC_SCREENSHOT });
+  }
+  await repeated.nth(1).click();
+  await page.waitForFunction(() => {
+    const heading = document.querySelectorAll(
+      '.crossnote[data-for="preview"] h2',
+    );
+    const target = Array.from(heading).filter(
+      (el) => el.textContent.trim() === '重复标题',
+    )[1];
+    const toolbar = document.querySelector('.mpe-reading-controls');
+    const top = target.getBoundingClientRect().top;
+    return top >= toolbar.getBoundingClientRect().bottom && top < 200;
+  });
+
+  // The parser supplies native details/summary branches, including skipped levels.
+  const branch = sidebar.locator('details').first();
+  const summary = branch.locator(':scope > summary');
+  await summary.scrollIntoViewIfNeeded();
+  const summaryBox = await summary.boundingBox();
+  await page.mouse.click(
+    summaryBox.x - 12,
+    summaryBox.y + summaryBox.height / 2,
+  );
+  assert.strictEqual(await branch.getAttribute('open'), null);
+  await summary.focus();
+  await summary.press('Space');
+  assert.notStrictEqual(await branch.getAttribute('open'), null);
+
+  await update('没有标题的正文。');
+  await page.waitForFunction(
+    () => document.querySelectorAll('.md-sidebar-toc a').length === 0,
+  );
+  await sidebar.getByText('本文没有标题。', { exact: true }).waitFor();
+  await update('# 修改后的标题');
+  await sidebar
+    .getByRole('link', { name: '修改后的标题', exact: true })
+    .waitFor();
+  assert.strictEqual(await toggle.getAttribute('aria-expanded'), 'true');
+
+  // Native controls and the new entry point share one persisted visibility state.
+  await page
+    .locator('.topbar > div > div[title]:last-child')
+    .evaluate((el) => el.click());
+  await sidebar.waitFor({ state: 'hidden' });
+  assert.strictEqual(await toggle.getAttribute('aria-expanded'), 'false');
+  await toggle.click();
+  await page.reload();
+  await sidebar.getByRole('link', { name: '阅读体验', exact: true }).waitFor();
+  assert.strictEqual(await toggle.getAttribute('aria-expanded'), 'true');
+
+  await page.emulateMedia({ media: 'print' });
+  assert.strictEqual(await sidebar.isVisible(), false);
+  await page.emulateMedia({ media: 'screen' });
+
+  await page.setViewportSize({ width: 320, height: 700 });
+  const toolbarBox = await page.locator('.mpe-reading-controls').boundingBox();
+  const sidebarBox = await sidebar.boundingBox();
+  assert.ok(sidebarBox.y >= toolbarBox.height - 1);
+  assert.strictEqual(
+    await page.evaluate(() => document.documentElement.scrollWidth <= 320),
+    true,
+  );
+  await toggle.click();
+  await sidebar.waitFor({ state: 'hidden' });
+  await page.setViewportSize({ width: 1200, height: 820 });
+  await page.evaluate(() => window.scrollTo(0, 0));
 }
 
 async function testImageViewer(page, preview) {

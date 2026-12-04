@@ -76,5 +76,9 @@
   "Image zoom": "Zoom de l’image",
   "Close image viewer": "Fermer la visionneuse",
   "Fit image to window": "Adapter l’image à la fenêtre",
-  "Drag to pan. Ctrl+wheel to zoom.": "Glisser pour déplacer. Ctrl+molette pour zoomer."
+  "Drag to pan. Ctrl+wheel to zoom.": "Glisser pour déplacer. Ctrl+molette pour zoomer.",
+  "Table of contents": "Table des matières",
+  "Show table of contents": "Afficher la table des matières",
+  "Hide table of contents": "Masquer la table des matières",
+  "No headings in this document.": "Ce document ne contient aucun titre."
 }

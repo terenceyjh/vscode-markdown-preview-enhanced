@@ -76,5 +76,9 @@
   "Image zoom": "Zoom da imagem",
   "Close image viewer": "Fechar visualizador de imagens",
   "Fit image to window": "Ajustar imagem à janela",
-  "Drag to pan. Ctrl+wheel to zoom.": "Arraste para mover. Ctrl+roda para ampliar."
+  "Drag to pan. Ctrl+wheel to zoom.": "Arraste para mover. Ctrl+roda para ampliar.",
+  "Table of contents": "Sumário",
+  "Show table of contents": "Mostrar sumário",
+  "Hide table of contents": "Ocultar sumário",
+  "No headings in this document.": "Este documento não tem títulos."
 }

@@ -1,6 +1,6 @@
 # MPE fork：开发快速入门
 
-本分支提供正文宽度与字号控制、图片缩放和平移，以及边缘居中查看。完整说明见 [中文使用指南](README.zh-CN.md) 和 [开发与打包指南](DEVELOPMENT.md)。
+本分支提供正文宽度与字号控制、按标题层级生成的预览侧栏目录、图片缩放和平移，以及边缘居中查看。完整说明见 [中文使用指南](README.zh-CN.md) 和 [开发与打包指南](DEVELOPMENT.md)。
 
 ## 1. 获取功能分支
 
@@ -28,6 +28,7 @@ corepack pnpm build
 2. 在运行和调试面板选择 **Extension**，按 **F5**。
 3. 在新开的开发宿主中打开 `test/markdown/test-lightbox.md`，再打开 MPE 预览。
 4. 按该页依次验收宽度、字号、图片缩放、拖动、边角居中和退出。
+5. 打开 `test/markdown/test-toc.md`，验收六级标题目录、章节折叠、跳转和实时更新。
 
 修改 `src/` 后重新构建并重载开发宿主；修改 `media/` 后可运行 `Developer: Reload Webviews`。开发宿主不会自动替换日常安装的扩展。
 

@@ -76,5 +76,9 @@
   "Image zoom": "图片缩放",
   "Close image viewer": "关闭看图",
   "Fit image to window": "适应窗口",
-  "Drag to pan. Ctrl+wheel to zoom.": "拖动图片平移 · Ctrl＋滚轮缩放"
+  "Drag to pan. Ctrl+wheel to zoom.": "拖动图片平移 · Ctrl＋滚轮缩放",
+  "Table of contents": "目录",
+  "Show table of contents": "显示目录",
+  "Hide table of contents": "收起目录",
+  "No headings in this document.": "本文没有标题。"
 }
