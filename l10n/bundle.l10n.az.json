@@ -71,5 +71,10 @@
   "Font size": "Şrift ölçüsü",
   "Decrease font size": "Şrift ölçüsünü azalt",
   "Increase font size": "Şrift ölçüsünü artır",
-  "Reset reading settings": "Oxu parametrlərini sıfırla"
+  "Reset reading settings": "Oxu parametrlərini sıfırla",
+  "Image viewer": "Şəkilə baxış",
+  "Image zoom": "Şəklin miqyası",
+  "Close image viewer": "Şəkil görünüşünü bağla",
+  "Fit image to window": "Şəkli pəncərəyə sığdır",
+  "Drag to pan. Ctrl+wheel to zoom.": "Sürüşdürmək üçün dartın. Miqyas üçün Ctrl+təkər."
 }

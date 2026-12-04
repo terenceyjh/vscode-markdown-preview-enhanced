@@ -71,5 +71,10 @@
   "Font size": "字級",
   "Decrease font size": "縮小字級",
   "Increase font size": "放大字級",
-  "Reset reading settings": "重設閱讀設定"
+  "Reset reading settings": "重設閱讀設定",
+  "Image viewer": "檢視圖片",
+  "Image zoom": "圖片縮放",
+  "Close image viewer": "關閉看圖",
+  "Fit image to window": "符合視窗",
+  "Drag to pan. Ctrl+wheel to zoom.": "拖曳圖片平移 · Ctrl＋滾輪縮放"
 }

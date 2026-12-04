@@ -23,6 +23,16 @@ async function main() {
       config: { previewTheme: 'github-light.css', mathRenderingOption: 'None' },
     });
     utility.setCrossnoteBuildDirectory(path.join(root, 'crossnote'));
+    const imageData =
+      'data:image/svg+xml;base64,' +
+      Buffer.from(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000"><rect width="1600" height="1000" fill="#d5e9ff"/><path d="M0 500H1600M800 0V1000" stroke="#1474bd" stroke-width="8"/><text x="110" y="180" font-size="80">Image zoom and pan</text><circle cx="1100" cy="650" r="180" fill="#ffb45c"/></svg>',
+      ).toString('base64');
+    const smallImageData =
+      'data:image/svg+xml;base64,' +
+      Buffer.from(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><rect width="64" height="64" fill="#0099dd"/></svg>',
+      ).toString('base64');
     const markdown = [
       '# Comfortable Markdown reading',
       '',
@@ -40,6 +50,9 @@ async function main() {
       '```js',
       'const reading = { width: 75, fontSize: 18 };',
       '```',
+      '',
+      '<img src="' + imageData + '" alt="Zoom test" width="300">',
+      '<img src="' + smallImageData + '" alt="Small test">',
       '',
       ...Array.from({ length: 25 }, () => 'A paragraph to verify scrolling.\n'),
     ].join('\n');
@@ -60,6 +73,8 @@ async function main() {
       config: { sourceUri: pathToFileURL(sourcePath).href, isVSCode: true },
       vscodePreviewPanel: null,
       head: `<link rel="stylesheet" href="${media('reading-controls.css')}">
+        <link rel="stylesheet" href="${media('lightbox.css')}">
+        <script id="mpe-lightbox-script" defer src="${media('lightbox.js')}"></script>
         <script>
           // Delay React's first concurrent commit so the reading script runs
           // first, matching VS Code webview resource-loading order.
@@ -279,6 +294,7 @@ async function main() {
     if (process.env.MPE_READING_SCREENSHOT) {
       await page.screenshot({ path: process.env.MPE_READING_SCREENSHOT });
     }
+    await testImageViewer(page, preview);
     // Presentation documents skip the toolbar entirely.
     await page.setContent(
       '<!doctype html><body data-presentation-mode><script id="mpe-reading-controls-script"></script></body>',
@@ -289,7 +305,7 @@ async function main() {
     assert.strictEqual(await page.locator('.mpe-reading-controls').count(), 0);
     assert.deepStrictEqual(pageErrors, [], 'unexpected webview script errors');
     console.log(
-      'Passed real Crossnote preview: width, font size, bounds, reset, live updates, TOC, narrow layout, print, reload and presentation.',
+      'Passed real Crossnote preview: reading controls, image zoom/pan, Ctrl+wheel isolation, close/reset, narrow layout, print, reload and presentation.',
     );
   } finally {
     if (browser) {
@@ -297,6 +313,186 @@ async function main() {
     }
     fs.rmSync(tempDir, { recursive: true, force: true });
   }
+}
+
+async function testImageViewer(page, preview) {
+  const source = preview.getByAltText('Zoom test');
+  const dialog = page.getByRole('dialog', {
+    name: 'Image viewer',
+    exact: true,
+  });
+  const image = dialog.locator('.mpe-lightbox-image');
+  const slider = dialog.getByRole('slider', { name: 'Image zoom' });
+  const close = dialog.getByRole('button', { name: 'Close image viewer' });
+  const reset = dialog.getByRole('button', { name: 'Fit image to window' });
+  await source.click();
+  await image.waitFor({ state: 'visible' });
+  await page.waitForFunction(
+    () => document.querySelector('.mpe-lightbox-image').naturalWidth > 0,
+  );
+  const fitted = await image.boundingBox();
+  assert.ok(
+    fitted.width <= 1141 && fitted.height <= 780,
+    JSON.stringify(fitted),
+  );
+  assert.strictEqual(await slider.inputValue(), '100');
+  assert.strictEqual(
+    await close.evaluate((el) => document.activeElement === el),
+    true,
+  );
+
+  // Use a real pointer drag on the zoom slider, then a precise DOM input for
+  // geometry assertions at 200% (the slider also supports keyboard arrows).
+  const track = await slider.boundingBox();
+  await page.mouse.move(track.x + 8, track.y + track.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(track.x + track.width / 2, track.y + track.height / 2, {
+    steps: 4,
+  });
+  await page.mouse.up();
+  assert.ok(Number(await slider.inputValue()) > 300);
+  await slider.evaluate((el) => {
+    el.value = '200';
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+  let box = await image.boundingBox();
+  assert.ok(Math.abs(box.width - fitted.width * 2) < 2);
+  await page.mouse.move(600, 400);
+  await page.mouse.down();
+  assert.strictEqual(
+    await dialog
+      .locator('.mpe-lightbox-viewport')
+      .evaluate((el) => getComputedStyle(el).cursor),
+    'grabbing',
+  );
+  await page.mouse.move(700, 440, { steps: 4 });
+  await page.mouse.up();
+  const moved = await image.boundingBox();
+  assert.ok(
+    Math.abs(moved.x - box.x - 100) < 2,
+    JSON.stringify({ box, moved }),
+  );
+  assert.ok(Math.abs(moved.y - box.y - 40) < 2);
+  assert.strictEqual(
+    await dialog.isVisible(),
+    true,
+    'dragging must not close the viewer',
+  );
+  assert.strictEqual(
+    await dialog
+      .locator('.mpe-lightbox-viewport')
+      .evaluate((el) => getComputedStyle(el).cursor),
+    'grab',
+  );
+
+  const beforeScroll = await page.evaluate(() => window.scrollY);
+  const previewStyle = await preview.evaluate((el) => el.getAttribute('style'));
+  const previewZoom = await page.evaluate(() => document.body.style.zoom);
+  await page.mouse.move(800, 450);
+  await page.mouse.wheel(0, 120);
+  assert.strictEqual(await slider.inputValue(), '200');
+  box = await image.boundingBox();
+  const imagePoint = (800 - box.x) / box.width;
+  await page.keyboard.down('Control');
+  await page.mouse.wheel(0, -120);
+  await page.keyboard.up('Control');
+  await page.waitForFunction(
+    () => Number(document.getElementById('mpe-lightbox-zoom').value) > 200,
+  );
+  const enlarged = await image.boundingBox();
+  assert.ok(
+    Math.abs((800 - enlarged.x) / enlarged.width - imagePoint) < 0.002,
+    'zoom should stay anchored under the pointer',
+  );
+  assert.strictEqual(await page.evaluate(() => window.scrollY), beforeScroll);
+  assert.strictEqual(
+    await page.evaluate(() => document.body.style.zoom),
+    previewZoom,
+    'image wheel zoom must not reach Crossnote preview zoom',
+  );
+  assert.strictEqual(
+    await preview.evaluate((el) => el.getAttribute('style')),
+    previewStyle,
+  );
+  await page.keyboard.down('Control');
+  await page.mouse.wheel(0, 120);
+  await page.keyboard.up('Control');
+  await page.waitForFunction(
+    () => Number(document.getElementById('mpe-lightbox-zoom').value) < 230,
+  );
+
+  await reset.click();
+  assert.strictEqual(await slider.inputValue(), '100');
+  box = await image.boundingBox();
+  assert.ok(Math.abs(box.x - fitted.x) < 2 && Math.abs(box.y - fitted.y) < 2);
+  await slider.focus();
+  await slider.press('End');
+  assert.strictEqual(await slider.inputValue(), '800');
+  await page.setViewportSize({ width: 360, height: 640 });
+  await close.waitFor({ state: 'visible' });
+  assert.ok((await close.boundingBox()).x < 360);
+  assert.strictEqual(await slider.inputValue(), '800');
+  await page.emulateMedia({ media: 'print' });
+  assert.strictEqual(await dialog.isVisible(), false);
+  await page.emulateMedia({ media: 'screen' });
+  await close.click();
+  await dialog.waitFor({ state: 'hidden' });
+  await page.setViewportSize({ width: 1200, height: 820 });
+
+  await source.click();
+  await image.waitFor({ state: 'visible' });
+  assert.strictEqual(
+    await slider.inputValue(),
+    '100',
+    'reopening resets the view',
+  );
+  await page.keyboard.press('Escape');
+  await dialog.waitFor({ state: 'hidden' });
+  await preview.getByAltText('Small test').click();
+  await image.waitFor({ state: 'visible' });
+  assert.ok(
+    Math.abs((await image.boundingBox()).width - 64) < 1,
+    'small images keep their natural size at 100%',
+  );
+  await slider.focus();
+  await slider.press('End');
+  assert.ok(Math.abs((await image.boundingBox()).width - 512) < 1);
+  await page.keyboard.press('Tab');
+  assert.strictEqual(
+    await reset.evaluate((el) => document.activeElement === el),
+    true,
+  );
+  await page.keyboard.press('Tab');
+  assert.strictEqual(
+    await close.evaluate((el) => document.activeElement === el),
+    true,
+  );
+  await close.click();
+  await dialog.waitFor({ state: 'hidden' });
+  assert.strictEqual(
+    await page.locator('.mpe-lightbox-overlay').count(),
+    1,
+    'reuse the same dialog on repeated opens',
+  );
+  await page.mouse.move(600, 400);
+  await page.keyboard.down('Control');
+  await page.mouse.wheel(0, -120);
+  await page.keyboard.up('Control');
+  await page.waitForFunction(
+    (previous) => document.body.style.zoom !== previous,
+    previewZoom,
+  );
+  await source.click();
+  await image.waitFor({ state: 'visible' });
+  const viewerBox = await dialog.boundingBox();
+  assert.ok(
+    Math.abs(viewerBox.width - 1200) < 2 &&
+      Math.abs(viewerBox.height - 820) < 2,
+    'viewer should fill the window even when the preview is zoomed: ' +
+      JSON.stringify(viewerBox),
+  );
+  await close.click();
+  await dialog.waitFor({ state: 'hidden' });
 }
 
 main().catch((error) => {

@@ -1,6 +1,6 @@
 # Lightbox Test
 
-Click any image to enlarge. Press **Escape** or click the backdrop to close.
+Click any image to open the viewer. Use the **zoom slider** or **Ctrl+mouse wheel** to zoom, then **drag** to pan. Click the **×** at the top right or press **Escape** to close. The **↺** button resets to fit the window.
 
 ## Screenshot (1920×1080)
 

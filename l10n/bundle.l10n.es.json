@@ -71,5 +71,10 @@
   "Font size": "Tamaño de fuente",
   "Decrease font size": "Reducir tamaño de fuente",
   "Increase font size": "Aumentar tamaño de fuente",
-  "Reset reading settings": "Restablecer ajustes de lectura"
+  "Reset reading settings": "Restablecer ajustes de lectura",
+  "Image viewer": "Visor de imágenes",
+  "Image zoom": "Zoom de imagen",
+  "Close image viewer": "Cerrar visor de imágenes",
+  "Fit image to window": "Ajustar imagen a la ventana",
+  "Drag to pan. Ctrl+wheel to zoom.": "Arrastra para desplazar. Ctrl+rueda para ampliar."
 }

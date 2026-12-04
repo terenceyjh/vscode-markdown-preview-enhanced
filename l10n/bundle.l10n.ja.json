@@ -71,5 +71,10 @@
   "Font size": "文字サイズ",
   "Decrease font size": "文字サイズを小さくする",
   "Increase font size": "文字サイズを大きくする",
-  "Reset reading settings": "表示設定をリセット"
+  "Reset reading settings": "表示設定をリセット",
+  "Image viewer": "画像ビューアー",
+  "Image zoom": "画像の拡大率",
+  "Close image viewer": "画像ビューアーを閉じる",
+  "Fit image to window": "画像をウィンドウに合わせる",
+  "Drag to pan. Ctrl+wheel to zoom.": "ドラッグで移動、Ctrl＋ホイールで拡大・縮小。"
 }

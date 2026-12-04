@@ -811,7 +811,17 @@ export class PreviewProvider {
             'lightbox.js',
           ),
         );
-        head += `<link rel="stylesheet" href="${lightboxCssUri}"><script defer src="${lightboxJsUri}"></script>`;
+        const lightboxLabels = JSON.stringify({
+          viewer: vscode.l10n.t('Image viewer'),
+          zoom: vscode.l10n.t('Image zoom'),
+          close: vscode.l10n.t('Close image viewer'),
+          reset: vscode.l10n.t('Fit image to window'),
+          help: vscode.l10n.t('Drag to pan. Ctrl+wheel to zoom.'),
+        })
+          .replace(/&/g, '&amp;')
+          .replace(/"/g, '&quot;')
+          .replace(/</g, '&lt;');
+        head += `<link rel="stylesheet" href="${lightboxCssUri}"><script id="mpe-lightbox-script" defer src="${lightboxJsUri}" data-labels="${lightboxLabels}"></script>`;
       }
 
       const html = await engine.generateHTMLTemplateForPreview({

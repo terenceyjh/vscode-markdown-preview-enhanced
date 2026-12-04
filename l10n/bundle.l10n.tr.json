@@ -71,5 +71,10 @@
   "Font size": "Yazı boyutu",
   "Decrease font size": "Yazı boyutunu küçült",
   "Increase font size": "Yazı boyutunu büyüt",
-  "Reset reading settings": "Okuma ayarlarını sıfırla"
+  "Reset reading settings": "Okuma ayarlarını sıfırla",
+  "Image viewer": "Görsel görüntüleyici",
+  "Image zoom": "Görsel yakınlaştırma",
+  "Close image viewer": "Görsel görüntüleyiciyi kapat",
+  "Fit image to window": "Görseli pencereye sığdır",
+  "Drag to pan. Ctrl+wheel to zoom.": "Taşımak için sürükleyin. Yakınlaştırmak için Ctrl+tekerlek."
 }

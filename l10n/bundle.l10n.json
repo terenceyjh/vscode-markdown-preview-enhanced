@@ -71,5 +71,10 @@
   "Font size": "Font size",
   "Decrease font size": "Decrease font size",
   "Increase font size": "Increase font size",
-  "Reset reading settings": "Reset reading settings"
+  "Reset reading settings": "Reset reading settings",
+  "Image viewer": "Image viewer",
+  "Image zoom": "Image zoom",
+  "Close image viewer": "Close image viewer",
+  "Fit image to window": "Fit image to window",
+  "Drag to pan. Ctrl+wheel to zoom.": "Drag to pan. Ctrl+wheel to zoom."
 }

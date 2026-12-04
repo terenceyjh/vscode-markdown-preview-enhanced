@@ -71,5 +71,10 @@
   "Font size": "글꼴 크기",
   "Decrease font size": "글꼴 크기 줄이기",
   "Increase font size": "글꼴 크기 늘리기",
-  "Reset reading settings": "읽기 설정 초기화"
+  "Reset reading settings": "읽기 설정 초기화",
+  "Image viewer": "이미지 뷰어",
+  "Image zoom": "이미지 확대",
+  "Close image viewer": "이미지 뷰어 닫기",
+  "Fit image to window": "이미지를 창에 맞추기",
+  "Drag to pan. Ctrl+wheel to zoom.": "드래그하여 이동. Ctrl+휠로 확대/축소."
 }

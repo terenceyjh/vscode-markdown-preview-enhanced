@@ -71,5 +71,10 @@
   "Font size": "Lettergrootte",
   "Decrease font size": "Lettergrootte verkleinen",
   "Increase font size": "Lettergrootte vergroten",
-  "Reset reading settings": "Leesinstellingen herstellen"
+  "Reset reading settings": "Leesinstellingen herstellen",
+  "Image viewer": "Afbeeldingsviewer",
+  "Image zoom": "Afbeeldingszoom",
+  "Close image viewer": "Afbeeldingsviewer sluiten",
+  "Fit image to window": "Afbeelding aan venster aanpassen",
+  "Drag to pan. Ctrl+wheel to zoom.": "Sleep om te verplaatsen. Ctrl+muiswiel om te zoomen."
 }

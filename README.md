@@ -53,6 +53,10 @@ The toolbar at the top of a preview lets you center the document at **20–100%*
 
 Changes take effect immediately and are remembered for other previews and future VS Code sessions. With the table of contents open, the percentage applies to the space beside it. Presentations, printing, and exported documents keep their original layout.
 
+### Image viewer
+
+Click a preview image to open it at its fitted size. Drag the zoom slider from **100–800%**, or use **Ctrl + mouse wheel** to zoom around the pointer. Hold and drag the image to pan. The **↺** button fits it to the window again; **×** at the top right or **Escape** closes the viewer. Image zoom does not change the preview's text size or page zoom.
+
 ### Developing this fork
 
 Use the Node version in `.tool-versions` for extension compatibility checks and the pnpm version pinned in `package.json`. Corepack selects that pnpm version:
