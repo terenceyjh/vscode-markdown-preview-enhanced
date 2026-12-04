@@ -386,6 +386,12 @@ async function testImageViewer(page, preview) {
   );
 
   const beforeScroll = await page.evaluate(() => window.scrollY);
+  await assertImageEdgesReachCenter(page, image);
+  await reset.click();
+  await slider.evaluate((el) => {
+    el.value = '200';
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+  });
   const previewStyle = await preview.evaluate((el) => el.getAttribute('style'));
   const previewZoom = await page.evaluate(() => document.body.style.zoom);
   await page.mouse.move(800, 450);
@@ -457,6 +463,8 @@ async function testImageViewer(page, preview) {
   await slider.focus();
   await slider.press('End');
   assert.ok(Math.abs((await image.boundingBox()).width - 512) < 1);
+  await assertImageEdgesReachCenter(page, image);
+  await slider.focus();
   await page.keyboard.press('Tab');
   assert.strictEqual(
     await reset.evaluate((el) => document.activeElement === el),
@@ -493,6 +501,29 @@ async function testImageViewer(page, preview) {
   );
   await close.click();
   await dialog.waitFor({ state: 'hidden' });
+}
+
+async function assertImageEdgesReachCenter(page, image) {
+  const viewport = await page.locator('.mpe-lightbox-viewport').boundingBox();
+  const centerX = viewport.x + viewport.width / 2;
+  const centerY = viewport.y + viewport.height / 2;
+  for (const direction of [1, -1]) {
+    await page.mouse.move(centerX, centerY);
+    await page.mouse.down();
+    await page.mouse.move(
+      centerX + direction * 10000,
+      centerY + direction * 10000,
+    );
+    await page.mouse.up();
+    const box = await image.boundingBox();
+    const edgeX = direction > 0 ? box.x : box.x + box.width;
+    const edgeY = direction > 0 ? box.y : box.y + box.height;
+    assert.ok(
+      Math.abs(edgeX - centerX) < 2 && Math.abs(edgeY - centerY) < 2,
+      'image edges should reach the viewport center without letting the image disappear: ' +
+        JSON.stringify(box),
+    );
+  }
 }
 
 main().catch((error) => {

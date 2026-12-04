@@ -32,14 +32,11 @@
     return node;
   }
   function render() {
-    var maxX = Math.max(
-      0,
-      ((baseWidth * zoom) / 100 - viewport.clientWidth) / 2,
-    );
-    var maxY = Math.max(
-      0,
-      ((baseHeight * zoom) / 100 - viewport.clientHeight) / 2,
-    );
+    // Let each edge (and corner) reach the viewport center. This leaves
+    // virtual space around the image while keeping its bounds at the center,
+    // so even a long drag cannot move the whole image out of sight.
+    var maxX = (baseWidth * zoom) / 200;
+    var maxY = (baseHeight * zoom) / 200;
     panX = Math.min(maxX, Math.max(-maxX, panX));
     panY = Math.min(maxY, Math.max(-maxY, panY));
     lightboxImg.style.transform =

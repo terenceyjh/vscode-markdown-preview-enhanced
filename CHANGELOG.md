@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Features
 
+- **Inspect image borders in the center of the viewer** — panning now allows every edge and corner to reach the window center, leaving empty space around the image. A long drag still keeps part of the image visible, and reset returns to the fitted view.
+
 - **Zoom and pan images in the preview** — clicking an image still opens a fitted view. A 100–800% zoom slider and Ctrl+wheel zoom let you inspect details, and dragging pans the enlarged image. Use the top-right × or Escape to close, or reset to fit the image again. Image zoom stays separate from preview zoom.
 
 - **Adjust preview width and text size without reloading** — a reading toolbar centers the document at 20–100% of the available preview width, with a slider and an editable percentage. Font size can be changed from 8–48 px using −/+ or a number. Preferences are remembered across previews and VS Code restarts, and a reset button restores 100% / 16 px. Reading controls are hidden in presentations and print, and do not change exported documents.

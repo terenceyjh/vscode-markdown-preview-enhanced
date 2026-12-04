@@ -55,7 +55,7 @@ Changes take effect immediately and are remembered for other previews and future
 
 ### Image viewer
 
-Click a preview image to open it at its fitted size. Drag the zoom slider from **100–800%**, or use **Ctrl + mouse wheel** to zoom around the pointer. Hold and drag the image to pan. The **↺** button fits it to the window again; **×** at the top right or **Escape** closes the viewer. Image zoom does not change the preview's text size or page zoom.
+Click a preview image to open it at its fitted size. Drag the zoom slider from **100–800%**, or use **Ctrl + mouse wheel** to zoom around the pointer. Hold and drag the image to pan; every edge and corner can reach the center of the window, with empty space around it for inspecting border details. The **↺** button fits it to the window again; **×** at the top right or **Escape** closes the viewer. Image zoom does not change the preview's text size or page zoom.
 
 ### Developing this fork
 
