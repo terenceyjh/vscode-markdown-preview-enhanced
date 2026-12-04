@@ -1,25 +1,67 @@
-# Lightbox Test
+# 阅读与图片查看：离线验收页
 
-Click any image to open the viewer. Use the **zoom slider** or **Ctrl+mouse wheel** to zoom, then **drag** to pan. Click the **×** at the top right or press **Escape** to close. The **↺** button resets to fit the window.
+在 **Markdown Preview Enhanced** 中预览本页。所有示例图片都随仓库保存，不需要联网。
 
-## Screenshot (1920×1080)
+完整操作说明见 [中文指南](../../README.zh-CN.md)，自动化测试方法见 [开发指南](../../DEVELOPMENT.md)。
 
-<img src="https://picsum.photos/seed/screenshot/1920/1080" alt="High-res screenshot" width="300">
+## 1. 阅读工具条
 
-## Diagram (2400×800)
+1. 将顶部宽度设为 **75%**，正文应居中，两侧留白。
+2. 在宽度数字框输入 **60** 并按 Enter，滑条和正文宽度应同步变化。
+3. 点击字号 + / −，再直接输入 **18**，正文应即时变化。
+4. 关闭并重开预览，参数应保留。
+5. 点击顶部 ↺，应恢复 **100% / 16 px**。
 
-<img src="https://picsum.photos/seed/diagram/2400/800" alt="Architecture diagram" width="350">
+## 2. 大图：缩放与平移
 
-## UI Mockup (1440×900)
+原图为 **1600×1000**。正文缩略图宽 360 px；单击后应按看图窗口重新适配。
 
-<img src="https://picsum.photos/seed/mockup/1440/900" alt="UI mockup" width="250">
+<img src="assets/lightbox-grid.svg" alt="带有四角和四边标记的 1600×1000 本地网格图" width="360">
 
-## Multiple inline images
+1. 单击图片，确认出现深色背景、底部缩放条和右上角 ×。
+2. 拖动底部滑条到约 **300%**，确认图片放大，右侧百分比同步。
+3. 按住鼠标左键拖动，确认光标变为抓取状态，松开后图片停在新位置。
+4. 把鼠标放在图片区域，按住 **Ctrl** 滚动滚轮，确认缩放中心跟随鼠标，正文和顶部字号不变。
+5. 不按 Ctrl 滚动滚轮，确认没有触发图片缩放或底层页面滚动。
 
-<img src="https://picsum.photos/seed/partA/800/600" alt="Part A" width="150"> <img src="https://picsum.photos/seed/partB/800/600" alt="Part B" width="150"> <img src="https://picsum.photos/seed/partC/800/600" alt="Part C" width="150">
+## 3. 四边和四角
 
-## Small image (64×64)
+仍使用上面的网格图，放大后逐项检查：
 
-![Icon](https://picsum.photos/seed/icon/64/64)
+| 标记                             | 预期                     |
+| -------------------------------- | ------------------------ |
+| TOP / BOTTOM / LEFT / RIGHT EDGE | 相应边缘可以拖到窗口中央 |
+| A / TOP LEFT                     | 左上角可拖到窗口中央     |
+| B / TOP RIGHT                    | 右上角可拖到窗口中央     |
+| C / BOTTOM LEFT                  | 左下角可拖到窗口中央     |
+| D / BOTTOM RIGHT                 | 右下角可拖到窗口中央     |
 
-Setting: `enableImageLightbox` (default `true`).
+拖到边角时，图片周围应露出空白。继续大幅拖动时，仍应保留可见的图片区域；不能把整张图丢到窗口外。
+
+点击底部 ↺，确认缩放回到 **100%**，图片重新居中。
+
+## 4. 关闭和重新打开
+
+1. 点击右上角 **×**，确认返回正文，文档内容不变。
+2. 再次打开图片，确认从 **100%** 和居中位置开始。
+3. 按 **Esc**，确认退出看图模式。
+4. 再打开图片，使用 Tab / Shift＋Tab 在缩放、复位和关闭控件之间移动焦点。
+
+## 5. 小图与多个图片入口
+
+下面原图为 **64×64**。单击打开时应保持原始大小，滑条到 **800%** 时显示为 512×512。
+
+![64×64 本地图标](assets/lightbox-icon.svg)
+
+连续打开以下不同入口，应始终只有一个看图浮层：
+
+<img src="assets/lightbox-grid.svg" alt="网格图入口 A" width="140"> <img src="assets/lightbox-icon.svg" alt="小图入口 B" width="64"> <img src="assets/lightbox-grid.svg" alt="网格图入口 C" width="180">
+
+## 6. 窗口变化
+
+1. 在看图模式放大图片，再缩窄 VS Code 窗口。
+2. 确认缩放条和 × 仍可操作，图片不会完全消失。
+3. 点击 ↺，确认按新窗口尺寸重新居中适配。
+4. 退出看图，确认原有的预览 Ctrl＋滚轮缩放继续可用。
+
+图片查看开关为 `markdown-preview-enhanced.enableImageLightbox`，默认开启。

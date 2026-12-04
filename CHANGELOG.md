@@ -15,6 +15,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Adjust preview width and text size without reloading** — a reading toolbar centers the document at 20–100% of the available preview width, with a slider and an editable percentage. Font size can be changed from 8–48 px using −/+ or a number. Preferences are remembered across previews and VS Code restarts, and a reset button restores 100% / 16 px. Reading controls are hidden in presentations and print, and do not change exported documents.
 
+### Documentation
+
+- **Fork guides and offline acceptance examples** — added a [Chinese user guide](https://github.com/terenceyjh/vscode-markdown-preview-enhanced/blob/feat/preview-reading-controls/README.zh-CN.md), a [development and packaging guide](https://github.com/terenceyjh/vscode-markdown-preview-enhanced/blob/feat/preview-reading-controls/DEVELOPMENT.md), and local SVG examples for manually checking reading controls, image zoom, panning, edge inspection, reset, and close.
+
 ### Bug fixes
 
 - **Reading controls survive preview startup** — wait until Crossnote's concurrent React root has mounted before attaching the toolbar, and restore it if the root is replaced. Slow webview startup no longer removes the width slider and font controls.

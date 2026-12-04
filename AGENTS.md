@@ -14,6 +14,9 @@ This is the **VS Code extension** for Markdown Preview Enhanced. It wraps the [c
 - **`src/preview-provider.ts`** — Webview panel provider for the live markdown preview
 - **`src/notebooks-manager.ts`** — Manages per-workspace notebook instances
 - **`src/config.ts`** — Reads and writes VS Code settings, bridges to crossnote's `NotebookConfig`
+- **`src/preview-reading-controls.ts`** — Validates this fork's reading preferences and generates the toolbar head injection
+- **`media/reading-controls.js` / `.css`** — Preview width and font size toolbar; mounts after Crossnote's React root
+- **`media/lightbox.js` / `.css`** — On-demand image viewer with zoom, pan, fit/reset, and close controls
 - **`src/backlinks-provider.ts`** — Provides backlink references in the editor
 - **`build.js`** — esbuild config: bundles `extension.ts` → `out/native/extension.js` and `extension-web.ts` → `out/web/extension.js`
 - **`gulpfile.js`** — Copies crossnote's `out/styles`, `out/webview`, and `out/dependencies` into `crossnote/` for packaging
@@ -66,6 +69,8 @@ The native extension (`out/native/extension.js`) is bundled by esbuild with `pla
 - Run tests: `pnpm test` (alias for `pnpm test:unit`, the mocha unit tests in `test/`)
 - For manual testing, press **F5** in VS Code to launch the Extension Development Host.
 - After making changes to `build.js` or `src/`, run `pnpm build` then reload the Extension Development Host (`Developer: Reload Window`).
+- This fork's browser regression suite is `pnpm test:reading-controls:browser`. Its current Playwright dependency needs Node 20+, separate from the Node 18 extension/unit-test runtime.
+- Fork user documentation is in `README.zh-CN.md`; development, browser setup, packaging, and implementation details are in `DEVELOPMENT.md`. `test/markdown/test-lightbox.md` provides offline manual acceptance examples.
 
 ## Release Process
 

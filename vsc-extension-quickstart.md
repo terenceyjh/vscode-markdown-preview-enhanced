@@ -1,38 +1,50 @@
-# Welcome to your first VS Code Extension
+# MPE fork：开发快速入门
 
-## What's in the folder
+本分支提供正文宽度与字号控制、图片缩放和平移，以及边缘居中查看。完整说明见 [中文使用指南](README.zh-CN.md) 和 [开发与打包指南](DEVELOPMENT.md)。
 
-- This folder contains all of the files necessary for your extension
-- `package.json` - this is the manifest file in which you declare your extension and command.
-  The sample plugin registers a command and defines its title and command name. With this information
-  VS Code can show the command in the command palette. It doesn’t yet need to load the plugin.
-- `extension.js` - this is the main file where you will provide the implementation of your command.
-  The file exports one function, `activate`, which is called the very first time your extension is
-  activated (in this case by executing the command). Inside the `activate` function we call `registerCommand`.
-  We pass the function containing the implementation of the command as the second parameter to
-  `registerCommand`.
+## 1. 获取功能分支
 
-## Get up and running straight away
+```powershell
+git clone --branch feat/preview-reading-controls https://github.com/terenceyjh/vscode-markdown-preview-enhanced.git
+cd vscode-markdown-preview-enhanced
+```
 
-- press `F5` to open a new window with your extension loaded
-- run your command from the command palette by pressing (`Ctrl+Shift+P` or `Cmd+Shift+P` on Mac) and typing `Hello World`
-- set breakpoints in your code inside extension.ts to debug your extension
-- find output from your extension in the debug console
+已有仓库时，先确认当前分支和未提交内容。
 
-## Make changes
+## 2. 准备依赖并构建
 
-- you can relaunch the extension from the debug toolbar after changing code in `extension.js`
-- you can also reload (`Ctrl+R` or `Cmd+R` on Mac) the VS Code window with your extension to load your changes
+扩展构建和单元测试使用 `.tool-versions` 中的 Node.js 18.17.1，项目使用 pnpm 10.28.0。
 
-## Explore the API
+```powershell
+corepack pnpm install --frozen-lockfile
+corepack pnpm build
+```
 
-- you can open the full set of our API when you open the file `node_modules/vscode/vscode.d.ts`
+如果当前终端的 pnpm 版本不匹配，按 [开发指南中的 Corepack 步骤](DEVELOPMENT.md#安装依赖) 配置仓库内的命令入口。
 
-## Run tests
+## 3. 在 VS Code 中调试
 
-- open the debug viewlet (`Ctrl+Shift+D` or `Cmd+Shift+D` on Mac) and from the launch configuration dropdown pick `Launch Tests`
-- press `F5` to run the tests in a new window with your extension loaded
-- see the output of the test result in the debug console
-- make changes to `test/extension.test.js` or create new test files inside the `test` folder
-  - by convention, the test runner will only consider files matching the name pattern `**.test.js`
-  - you can create folders inside the `test` folder to structure your tests any way you want
+1. 用 VS Code 打开仓库文件夹。
+2. 在运行和调试面板选择 **Extension**，按 **F5**。
+3. 在新开的开发宿主中打开 `test/markdown/test-lightbox.md`，再打开 MPE 预览。
+4. 按该页依次验收宽度、字号、图片缩放、拖动、边角居中和退出。
+
+修改 `src/` 后重新构建并重载开发宿主；修改 `media/` 后可运行 `Developer: Reload Webviews`。开发宿主不会自动替换日常安装的扩展。
+
+## 4. 运行检查
+
+在 Node 18 下：
+
+```powershell
+corepack pnpm check:all
+corepack pnpm build
+corepack pnpm test:unit
+```
+
+浏览器测试另用 Node 20 或更新版本，运行 `corepack pnpm test:reading-controls:browser`。浏览器准备和测试覆盖范围见 [开发指南](DEVELOPMENT.md#浏览器交互测试)。
+
+## 5. 安装到日常 VS Code
+
+按 [生成和安装 VSIX](DEVELOPMENT.md#生成和安装-vsix) 打包，使用「从 VSIX 安装…」或 `code --install-extension <VSIX路径> --force` 安装，再运行 `Developer: Reload Window`。
+
+依赖目录、构建产物和 VSIX 不进入源码提交。

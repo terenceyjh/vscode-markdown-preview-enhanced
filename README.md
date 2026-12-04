@@ -1,5 +1,11 @@
 <h1 align="center"> Markdown Preview Enhanced </h1>
 
+## Reading and image-viewer enhancements in this fork
+
+This fork adds adjustable preview width and font size, plus an image viewer with 100–800% zoom, Ctrl+wheel zoom, drag-to-pan, and room to bring image edges and corners to the window center.
+
+The changes are on [`feat/preview-reading-controls`](https://github.com/terenceyjh/vscode-markdown-preview-enhanced/tree/feat/preview-reading-controls). Start with the [中文使用指南](https://github.com/terenceyjh/vscode-markdown-preview-enhanced/blob/feat/preview-reading-controls/README.zh-CN.md), [development and packaging guide](https://github.com/terenceyjh/vscode-markdown-preview-enhanced/blob/feat/preview-reading-controls/DEVELOPMENT.md), or [offline acceptance examples](https://github.com/terenceyjh/vscode-markdown-preview-enhanced/blob/feat/preview-reading-controls/test/markdown/test-lightbox.md).
+
 ![intro](https://user-images.githubusercontent.com/1908863/28495106-30b3b15e-6f09-11e7-8eb6-ca4ca001ab15.png)
 
 <div align="center">
@@ -70,6 +76,8 @@ Open this folder in VS Code and press **F5** to launch the **Extension Developme
 
 Validation: `corepack pnpm check:all` and `corepack pnpm test:unit`. The reading toolbar also has an offline browser test using a real Crossnote preview: `corepack pnpm test:reading-controls:browser`. It uses the Chromium supplied by `@vscode/test-web`; set `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` if you already have a compatible Chromium executable elsewhere.
 
+See the [development guide](https://github.com/terenceyjh/vscode-markdown-preview-enhanced/blob/feat/preview-reading-controls/DEVELOPMENT.md) for the separate Node requirements of extension compatibility tests and Playwright, browser installation, Windows Corepack setup, and VSIX installation.
+
 ## Privacy
 
 **This extension does not collect, transmit, or share your data with any external service.** The core preview, scroll sync, math typesetting, diagram rendering, and all editor features run entirely on your local machine. No telemetry, no tracking, no phone-home.
@@ -104,23 +112,23 @@ Contact me if you are willing to help translate the documentation :)
 
 > The <kbd>cmd</kbd> key for _Windows_ is <kbd>ctrl</kbd>.
 
-| Shortcuts                                                      | Functionality                   |
-| -------------------------------------------------------------- | ------------------------------- |
-| <kbd>cmd-k v</kbd> or <kbd>ctrl-k v</kbd>                      | Open preview to the Side        |
-| <kbd>cmd-shift-v</kbd> or <kbd>ctrl-shift-v</kbd>              | Open preview                    |
-| <kbd>cmd-k shift-l</kbd> or <kbd>ctrl-k shift-l</kbd>          | Open locked preview to the Side |
-| <kbd>cmd-k cmd-shift-l</kbd> or <kbd>ctrl-k ctrl-shift-l</kbd> | Toggle preview lock             |
-| <kbd>ctrl-shift-s</kbd>                                        | Sync preview / Sync source      |
-| <kbd>shift-enter</kbd>                                         | Run Code Chunk                  |
-| <kbd>ctrl-shift-enter</kbd>                                    | Run all Code Chunks             |
-| <kbd>cmd-=</kbd> or <kbd>cmd-shift-=</kbd>                     | Preview zoom in                 |
-| <kbd>cmd--</kbd> or <kbd>cmd-shift-\_</kbd>                    | Preview zoom out                |
-| <kbd>cmd-0</kbd>                                               | Preview reset zoom              |
-| <kbd>esc</kbd>                                                 | Toggle sidebar TOC              |
+| Shortcuts                                                      | Functionality                                              |
+| -------------------------------------------------------------- | ---------------------------------------------------------- |
+| <kbd>cmd-k v</kbd> or <kbd>ctrl-k v</kbd>                      | Open preview to the Side                                   |
+| <kbd>cmd-shift-v</kbd> or <kbd>ctrl-shift-v</kbd>              | Open preview                                               |
+| <kbd>cmd-k shift-l</kbd> or <kbd>ctrl-k shift-l</kbd>          | Open locked preview to the Side                            |
+| <kbd>cmd-k cmd-shift-l</kbd> or <kbd>ctrl-k ctrl-shift-l</kbd> | Toggle preview lock                                        |
+| <kbd>ctrl-shift-s</kbd>                                        | Sync preview / Sync source                                 |
+| <kbd>shift-enter</kbd>                                         | Run Code Chunk                                             |
+| <kbd>ctrl-shift-enter</kbd>                                    | Run all Code Chunks                                        |
+| <kbd>cmd-=</kbd> or <kbd>cmd-shift-=</kbd>                     | Preview zoom in                                            |
+| <kbd>cmd--</kbd> or <kbd>cmd-shift-\_</kbd>                    | Preview zoom out                                           |
+| <kbd>cmd-0</kbd>                                               | Preview reset zoom                                         |
+| <kbd>esc</kbd>                                                 | Close image viewer when open; otherwise toggle sidebar TOC |
 
 ## Changelog
 
-Please check the [Releases](https://github.com/shd101wyy/vscode-markdown-preview-enhanced/releases) page of this project.
+Changes in this fork are documented under **Unreleased** in [CHANGELOG.md](https://github.com/terenceyjh/vscode-markdown-preview-enhanced/blob/feat/preview-reading-controls/CHANGELOG.md). Upstream releases remain available on the [original project's Releases page](https://github.com/shd101wyy/vscode-markdown-preview-enhanced/releases).
 
 ## License
 
