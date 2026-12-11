@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Features
 
+- **Faster live reading adjustments for long documents** — applies literal screen-only width/font styles to the preview and coalesces slider inputs per frame. Long previews defer independent offscreen paragraphs and code blocks while preserving their DOM, prepare navigation destinations, and retain a text anchor when resizing. Printing and exported documents keep their original layout.
+
 - **Heading-based sidebar TOC from the reading toolbar** — adds an explicit TOC button that shares the original preview sidebar's visibility and width. The outline follows rendered Markdown headings from levels 1–6, including Setext headings, supports folding sections and jumping to duplicate titles separately, and updates with the preview. Heading jumps leave room for the sticky reading toolbar. The Markdown source is unchanged.
 
 - **Inspect image borders in the center of the viewer** — panning now allows every edge and corner to reach the window center, leaving empty space around the image. A long drag still keeps part of the image visible, and reset returns to the fitted view.

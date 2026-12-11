@@ -138,6 +138,30 @@ pnpm test:reading-controls:browser
 
 Windows 下若在测试的清理阶段遇到临时 bundle 文件的 `EPERM` 或 `EBUSY`，先确认没有其他测试进程同时运行，待文件占用解除后重跑失败的测试。持续失败时保留具体路径和错误；清理阶段失败仍应作为失败处理。
 
+### 有限性能测量与真实 webview 验收
+
+本次优化分支为 `codex/preview-performance`。测量结果、范围和剩余开销见 [性能记录](PREVIEW-PERFORMANCE.md)。浏览器测试和下列命令均通过 `test/run-preview-browser.js` 获取仓库父目录下的 `.md-renderer-benchmark.lock`；与同级渲染器任务串行使用 CPU/GPU。锁中记录监督进程及测试进程 PID。锁已占用时直接退出，不自动删除。先核验原持有者及其测试进程都已退出，再人工处理陈旧锁。
+
+使用 Node 20+，先构建，再显式选择一个场景：
+
+```powershell
+# 固定输入数，比较完成时间；默认短文档，默认原实现与当前实现各一次
+pnpm test:preview:performance --fixture short --steps 24
+pnpm test:preview:performance --fixture long --steps 24 --variants baseline,updates,current --trace --gpu
+# 固定三秒动作，比较吞吐量，不与固定输入数的总耗时混算
+pnpm test:preview:performance --fixture long --duration 3000
+# 目录打开、从正文中段开始
+pnpm test:preview:performance --fixture long --steps 24 --position middle --toc
+# 本机独立 VS Code 开发宿主：普通预览、自定义编辑器、Side Panel、参数同步
+pnpm test:preview:webview
+```
+
+可选语料为 `short`（25 段）、`medium`（250 段）、`long`（1,000 段）、`rich`（120 组公式/图片/表格）和 `table`（600 行单表）。语料由 `test/preview-performance-corpus.js` 生成，长文档 SHA-256 与交接冻结副本一致；不依赖同级项目。`baseline` 读取提交 `32237ac` 的阅读脚本和样式，`updates` 读取第一阶段 `7b444bc`，`current` 读取工作区实现。没有阅读布局脚本时 Crossnote 适配器使用原有路径。
+
+`--trace` 保存输入阶段 Chromium trace；`--gpu` 用本机 `nvidia-smi` 每 200 ms 采样整卡利用率，不能据此归因到测试进程。结果还记录帧分布、长任务、CDP 样式/布局耗时、进程 CPU、JS heap 和 Windows 工作集，以及松手后、跳转和源码定位的观测。`--output` 可指定独立输出目录，默认在 `.git/preview-performance/<时间>-<语料>`，每次测量应使用新目录。
+
+监督进程在 60 秒上限或中断时终止自己启动的测试树；正常退出时关闭浏览器，并验证 browser server 已退出。真实宿主使用独立 profile、extensions 目录和 Crossnote 配置，不安装 VSIX、不改日常设置或工作区信任。Windows 自动定位本机 Code.exe，也可用 `VSCODE_EXECUTABLE_PATH` 指定。宿主结果、日志和截图保留在 `.git/preview-performance/native-<时间>`。这些测试仍可能影响桌面，使用前确认电脑当前可供短测；不要循环运行压力矩阵。
+
 ## 文件与实现要点
 
 | 文件                                 | 职责                                 |
@@ -155,6 +179,14 @@ Windows 下若在测试的清理阶段遇到临时 bundle 文件的 `EPERM` 或 
 参数保存在扩展的 `globalState` 中，键名为 `previewReadingPreferences`。默认值为 `{ width: 100, fontSize: 16 }`；这些参数没有额外注册为 VS Code 设置项。
 
 Crossnote 会在 `document.body` 上挂载并发 React root。阅读工具条须等预览节点出现后再挂载，并处理根节点替换；提前插入 body 会在首次渲染时被清除。`media/task-checkbox.js` 已负责缓存并共享 `acquireVsCodeApi`，其他脚本应复用这一入口。
+
+宽度、居中和字号写入只匹配正文的 `media=screen` CSS 声明，不再改变向整个 DOM 继承的根变量。滑条合并同帧输入；数字提交、复位、最终 change 和 pagehide 同步应用最终值。相同声明和控件值不重复赋值，数字草稿及尚未保存的本地修改保留。
+
+`media/preview-layout.js` 在至少 80 个可参与的直属段落/代码块时启用 `content-visibility: auto` 和记忆高度。它不增删包装容器，不拆分表格、列表、公式或任意 HTML；未访问高度只是估计值。宽度变化时取消旧空闲任务，以文字 Range 为阅读锚点；停止后每个空闲片段最多准备一个自然块，总共只预排两个邻近块。滚动由 Chromium 提高可见区域优先级，导航前额外准备目标两侧各至多 24 个参与块。打印时屏幕规则失效，全部内容正常排版。这些工作仍在浏览器主线程执行。
+
+Crossnote 原有的逐源码节点 `offsetTop` 扫描会强制展开屏外内容。`scripts/patch-crossnote-preview.js` 对固定 `crossnote@0.9.44` 发布包的五个边界作可复现适配：源码行位置表、目标准备、文字候选几何读取、选区端点准备、长文档源码直接定位。Gulp 等待所有资源复制结束，再检查原 bundle 的 SHA-256 和每处唯一匹配并应用适配；依赖变更会使构建失败，须先审查并更新适配及回归。不可编辑生成的 `crossnote/webview/preview.js` 或 node_modules 来维护功能。
+
+源码位置表只读取顶层盒子及已准备内容，屏外内部行位置使用插值；精确跳转先准备目标。源码/DOM 文字索引与宽度无关，继续由 Crossnote 缓存。没有适配标记、缺少 CSS/可见性事件支持时，屏外策略自动回退；包括当前从 CDN 加载原始 Crossnote 的 Web 扩展。直接宽度优化仍生效，未声称 Web 扩展也有相同屏外收益。
 
 ### 标题侧栏目录
 

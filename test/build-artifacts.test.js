@@ -41,6 +41,23 @@ const ARTIFACTS = [
 ];
 
 suite('build artifacts', function () {
+  test('the checked Crossnote adapter is reproducible and rejects a different build', function () {
+    const root = path.join(__dirname, '..');
+    const patch = require('../scripts/patch-crossnote-preview');
+    const original = fs.readFileSync(
+      path.join(root, 'node_modules/crossnote/out/webview/preview.js'),
+      'utf8',
+    );
+    assert.strictEqual(
+      fs.readFileSync(path.join(root, 'crossnote/webview/preview.js'), 'utf8'),
+      patch(original, '0.9.44'),
+    );
+    assert.throws(() => patch(original, '0.9.45'), /Crossnote preview changed/);
+    assert.throws(
+      () => patch(original + '\n', '0.9.44'),
+      /Crossnote preview changed/,
+    );
+  });
   test('the build shipped every load-time file the bundle expects', function () {
     // Same convention as native-runtime-compat: the suite runs after
     // `pnpm build` (CI guarantees it), so a missing bundle means the build

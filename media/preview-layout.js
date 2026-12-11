@@ -66,11 +66,18 @@
       );
     });
     if (candidates.length < 80) {
+      cancelWork();
+      clearWarm();
       blocks.forEach(function (record) {
         record.node.classList.remove('mpe-layout-block', 'mpe-layout-ready');
+        record.node.style.removeProperty('contain-intrinsic-size');
+        if (!record.node.style.length) {
+          record.node.removeAttribute('style');
+        }
       });
       blocks = [];
       records = new WeakMap();
+      mapCache = null;
       return;
     }
     blocks = candidates.map(function (node) {

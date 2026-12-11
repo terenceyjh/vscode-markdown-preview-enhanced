@@ -1,0 +1,877 @@
+{
+  "date": "2026-12-11",
+  "baseline": "32237ac",
+  "updates": "7b444bc",
+  "implementation": "2720397 plus test/documentation worktree",
+  "note": "One sample per cell; GPU is the whole NVIDIA adapter. Working-set sums may count shared pages more than once.",
+  "runs": [
+    {
+      "directory": ".git/preview-performance/short-24",
+      "node": "v24.19.0",
+      "browser": "156.0.8078.4",
+      "fixture": "short",
+      "characters": 15990,
+      "sha256": "030f45c36824aa2273963ef9d68bd9707224f2a1222594b2dbeaf8b9afb9861f",
+      "viewport": {
+        "width": 1200,
+        "height": 820
+      },
+      "steps": 24,
+      "position": "top",
+      "toc": false,
+      "phases": [
+        {
+          "variant": "baseline",
+          "inputs": 24,
+          "elapsed": 411.90000000037253,
+          "p50": 16.699999999999818,
+          "p95": 16.700000000000045,
+          "max": 16.700000000000045,
+          "longTasks": [],
+          "styleMs": 60.418,
+          "layoutMs": 16.154999999999998,
+          "layoutCount": 23,
+          "styleCount": 23,
+          "rendererCpuSeconds": 0.18749700000000002,
+          "heapMiB": 14.633659362792969,
+          "workingSetSumMiB": null,
+          "chunks": 0,
+          "retained": true,
+          "finalValue": "100",
+          "gpuSampleCount": 2,
+          "gpuPeakPercent": 7,
+          "gpuMeanPercent": 7,
+          "followup": {
+            "settleMs": 450.7000000011176,
+            "jumpMs": 11.799999998882413,
+            "headingTop": 55.328125,
+            "syncMs": 208.7000000011176,
+            "scrollY": 2453
+          }
+        },
+        {
+          "variant": "current",
+          "inputs": 24,
+          "elapsed": 406.90000000037253,
+          "p50": 16.699999999999818,
+          "p95": 16.800000000000182,
+          "max": 16.90000000000009,
+          "longTasks": [],
+          "styleMs": 9.072000000000001,
+          "layoutMs": 16.828,
+          "layoutCount": 23,
+          "styleCount": 22,
+          "rendererCpuSeconds": 0.08713799999999994,
+          "heapMiB": 21.973739624023438,
+          "workingSetSumMiB": null,
+          "chunks": 0,
+          "retained": true,
+          "finalValue": "100",
+          "gpuSampleCount": 2,
+          "gpuPeakPercent": 6,
+          "gpuMeanPercent": 6,
+          "followup": {
+            "settleMs": 458.59999999962747,
+            "jumpMs": 4.299999998882413,
+            "headingTop": 55.328125,
+            "syncMs": 201.40000000037253,
+            "scrollY": 2453
+          }
+        }
+      ]
+    },
+    {
+      "directory": ".git/preview-performance/final-medium-24",
+      "node": "v24.19.0",
+      "browser": "156.0.8078.4",
+      "fixture": "medium",
+      "characters": 159660,
+      "sha256": "877aa1dc2ea85c2e19cee18f1de9fc88854d7d54e5ca685d77f789964611689c",
+      "viewport": {
+        "width": 1200,
+        "height": 820
+      },
+      "steps": 24,
+      "position": "top",
+      "toc": false,
+      "phases": [
+        {
+          "variant": "baseline",
+          "inputs": 24,
+          "elapsed": 689.7999999988824,
+          "p50": 33.299999999999955,
+          "p95": 33.40000000000009,
+          "max": 33.40000000000009,
+          "longTasks": [],
+          "styleMs": 370.234,
+          "layoutMs": 147.26500000000001,
+          "layoutCount": 23,
+          "styleCount": 23,
+          "rendererCpuSeconds": 0.783066,
+          "heapMiB": 15.179168701171875,
+          "workingSetSumMiB": 809.22265625,
+          "chunks": 0,
+          "retained": true,
+          "finalValue": "100",
+          "gpuSampleCount": 4,
+          "gpuPeakPercent": 7,
+          "gpuMeanPercent": 7,
+          "followup": {
+            "settleMs": 461.5,
+            "jumpMs": 33.29999999888241,
+            "headingTop": 55.421875,
+            "syncMs": 266.5,
+            "scrollY": 2453,
+            "settleFrames": {
+              "p95": 16.700000000000273,
+              "max": 16.799999999999727
+            },
+            "syncFrames": {
+              "p95": 16.700000000000273,
+              "max": 16.700000000000273
+            },
+            "longTasks": [],
+            "target": 315.421875,
+            "styleMs": 0,
+            "layoutMs": 0,
+            "scriptMs": 17.331
+          }
+        },
+        {
+          "variant": "current",
+          "inputs": 24,
+          "elapsed": 408.5,
+          "p50": 16.699999999999818,
+          "p95": 16.799999999999955,
+          "max": 16.800000000000182,
+          "longTasks": [],
+          "styleMs": 20.163,
+          "layoutMs": 14.891,
+          "layoutCount": 26,
+          "styleCount": 25,
+          "rendererCpuSeconds": 0.09091300000000002,
+          "heapMiB": 15.567264556884766,
+          "workingSetSumMiB": 605.33203125,
+          "chunks": 250,
+          "retained": true,
+          "finalValue": "100",
+          "gpuSampleCount": 2,
+          "gpuPeakPercent": 28,
+          "gpuMeanPercent": 28,
+          "followup": {
+            "settleMs": 462.80000000074506,
+            "jumpMs": 33.59999999962747,
+            "headingTop": 55.140625,
+            "syncMs": 266.40000000037253,
+            "scrollY": 2453,
+            "settleFrames": {
+              "p95": 16.799999999999955,
+              "max": 16.799999999999955
+            },
+            "syncFrames": {
+              "p95": 16.90000000000009,
+              "max": 16.90000000000009
+            },
+            "longTasks": [],
+            "target": 315.421875,
+            "styleMs": 6.747,
+            "layoutMs": 6.864,
+            "scriptMs": 18.061
+          }
+        }
+      ]
+    },
+    {
+      "directory": ".git/preview-performance/final-long-24",
+      "node": "v24.19.0",
+      "browser": "156.0.8078.4",
+      "fixture": "long",
+      "characters": 638610,
+      "sha256": "6070cd875a6111a65da418b8f93750d5e039132474a54255ba365ae22f4158c5",
+      "viewport": {
+        "width": 1200,
+        "height": 820
+      },
+      "steps": 24,
+      "position": "top",
+      "toc": false,
+      "phases": [
+        {
+          "variant": "baseline",
+          "inputs": 24,
+          "elapsed": 2904.199999999255,
+          "p50": 116.79999999999927,
+          "p95": 150,
+          "max": 150,
+          "longTasks": [
+            141, 122, 120, 118, 121, 121, 129, 124, 143, 129, 117, 119, 116,
+            116, 121, 123, 147, 124, 114, 113, 116, 120, 118
+          ],
+          "styleMs": 1505.166,
+          "layoutMs": 647.949,
+          "layoutCount": 23,
+          "styleCount": 23,
+          "rendererCpuSeconds": 3.453539,
+          "heapMiB": 16.571121215820312,
+          "workingSetSumMiB": 1123.87890625,
+          "chunks": 0,
+          "retained": true,
+          "finalValue": "100",
+          "gpuSampleCount": 14,
+          "gpuPeakPercent": 26,
+          "gpuMeanPercent": 16.357142857142858,
+          "followup": {
+            "settleMs": 462.8999999985099,
+            "jumpMs": 75.5,
+            "headingTop": 54.734375,
+            "syncMs": 257.90000000037253,
+            "scrollY": 2453,
+            "settleFrames": {
+              "p95": 16.800000000000182,
+              "max": 16.800000000000182
+            },
+            "syncFrames": {
+              "p95": 16.899999999999636,
+              "max": 16.899999999999636
+            },
+            "longTasks": [58],
+            "target": 315.421875,
+            "styleMs": 0,
+            "layoutMs": 0,
+            "scriptMs": 60.708999999999996
+          }
+        },
+        {
+          "variant": "updates",
+          "inputs": 24,
+          "elapsed": 1376.6000000014901,
+          "p50": 66.59999999999991,
+          "p95": 66.80000000000018,
+          "max": 83.19999999999982,
+          "longTasks": [
+            56, 59, 77, 66, 53, 53, 55, 57, 56, 56, 57, 61, 59, 58, 59, 58, 56,
+            62, 57, 78, 67, 56
+          ],
+          "styleMs": 70.607,
+          "layoutMs": 615.854,
+          "layoutCount": 23,
+          "styleCount": 22,
+          "rendererCpuSeconds": 1.741623,
+          "heapMiB": 16.597698211669922,
+          "workingSetSumMiB": 1063.32421875,
+          "chunks": 0,
+          "retained": true,
+          "finalValue": "100",
+          "gpuSampleCount": 7,
+          "gpuPeakPercent": 37,
+          "gpuMeanPercent": 36.142857142857146,
+          "followup": {
+            "settleMs": 458.5,
+            "jumpMs": 71.90000000037253,
+            "headingTop": 54.734375,
+            "syncMs": 261.2999999988824,
+            "scrollY": 2453,
+            "settleFrames": {
+              "p95": 16.799999999999727,
+              "max": 16.800000000000182
+            },
+            "syncFrames": {
+              "p95": 16.800000000000182,
+              "max": 16.800000000000182
+            },
+            "longTasks": [55],
+            "target": 315.421875,
+            "styleMs": 0,
+            "layoutMs": 0,
+            "scriptMs": 57.10900000000001
+          }
+        },
+        {
+          "variant": "current",
+          "inputs": 24,
+          "elapsed": 406,
+          "p50": 16.699999999999818,
+          "p95": 16.799999999999955,
+          "max": 16.799999999999955,
+          "longTasks": [],
+          "styleMs": 53.101,
+          "layoutMs": 37.388999999999996,
+          "layoutCount": 26,
+          "styleCount": 25,
+          "rendererCpuSeconds": 0.1869430000000001,
+          "heapMiB": 21.679222106933594,
+          "workingSetSumMiB": 888.0234375,
+          "chunks": 1000,
+          "retained": true,
+          "finalValue": "100",
+          "gpuSampleCount": 2,
+          "gpuPeakPercent": 33,
+          "gpuMeanPercent": 33,
+          "followup": {
+            "settleMs": 456.80000000074506,
+            "jumpMs": 75.5,
+            "headingTop": 55.203125,
+            "syncMs": 274.5,
+            "scrollY": 2453,
+            "settleFrames": {
+              "p95": 16.800000000000182,
+              "max": 16.90000000000009
+            },
+            "syncFrames": {
+              "p95": 16.800000000000182,
+              "max": 16.800000000000182
+            },
+            "longTasks": [58],
+            "target": 315.421875,
+            "styleMs": 11.254999999999994,
+            "layoutMs": 10.132000000000001,
+            "scriptMs": 60.424
+          }
+        }
+      ]
+    },
+    {
+      "directory": ".git/preview-performance/final-rich-24",
+      "node": "v24.19.0",
+      "browser": "156.0.8078.4",
+      "fixture": "rich",
+      "characters": 141631,
+      "sha256": "0e83899fe5f6235dd71b2b734f135dd92ca0adbfb6ec168bf8ca6b5f36588651",
+      "viewport": {
+        "width": 1200,
+        "height": 820
+      },
+      "steps": 24,
+      "position": "top",
+      "toc": false,
+      "phases": [
+        {
+          "variant": "baseline",
+          "inputs": 24,
+          "elapsed": 1798.4000000003725,
+          "p50": 83.29999999999973,
+          "p95": 83.5,
+          "max": 83.5,
+          "longTasks": [
+            74, 76, 73, 79, 92, 79, 75, 75, 73, 72, 74, 73, 74, 73, 71, 85, 76,
+            73, 73, 73, 74, 73, 73
+          ],
+          "styleMs": 1156.9199999999998,
+          "layoutMs": 202.845,
+          "layoutCount": 23,
+          "styleCount": 23,
+          "rendererCpuSeconds": 2.135652,
+          "heapMiB": 15.082626342773438,
+          "workingSetSumMiB": 887.859375,
+          "chunks": 0,
+          "retained": true,
+          "finalValue": "100",
+          "gpuSampleCount": 8,
+          "gpuPeakPercent": 17,
+          "gpuMeanPercent": 10.75,
+          "followup": {
+            "settleMs": 461.90000000037253,
+            "jumpMs": 35,
+            "headingTop": 54.984375,
+            "syncMs": 265.09999999962747,
+            "scrollY": 1266,
+            "settleFrames": {
+              "p95": 16.800000000000182,
+              "max": 16.800000000000182
+            },
+            "syncFrames": {
+              "p95": 16.800000000000182,
+              "max": 16.800000000000182
+            },
+            "longTasks": [],
+            "target": 309.46875,
+            "styleMs": 0,
+            "layoutMs": 0,
+            "scriptMs": 19.853
+          }
+        },
+        {
+          "variant": "current",
+          "inputs": 24,
+          "elapsed": 484.7999999988824,
+          "p50": 16.699999999999818,
+          "p95": 33.49999999999977,
+          "max": 33.5,
+          "longTasks": [],
+          "styleMs": 47.054,
+          "layoutMs": 126.20200000000001,
+          "layoutCount": 25,
+          "styleCount": 24,
+          "rendererCpuSeconds": 0.615405,
+          "heapMiB": 15.163825988769531,
+          "workingSetSumMiB": 829.7109375,
+          "chunks": 120,
+          "retained": true,
+          "finalValue": "100",
+          "gpuSampleCount": 2,
+          "gpuPeakPercent": 32,
+          "gpuMeanPercent": 32,
+          "followup": {
+            "settleMs": 452.30000000074506,
+            "jumpMs": 43.59999999962747,
+            "headingTop": 55.453125,
+            "syncMs": 273.09999999962747,
+            "scrollY": 1266,
+            "settleFrames": {
+              "p95": 16.700000000000273,
+              "max": 16.90000000000009
+            },
+            "syncFrames": {
+              "p95": 16.700000000000273,
+              "max": 16.700000000000273
+            },
+            "longTasks": [],
+            "target": 309.46875,
+            "styleMs": 10.389000000000003,
+            "layoutMs": 7.425999999999988,
+            "scriptMs": 21.219
+          }
+        }
+      ]
+    },
+    {
+      "directory": ".git/preview-performance/final-table-24",
+      "node": "v24.19.0",
+      "browser": "156.0.8078.4",
+      "fixture": "table",
+      "characters": 70153,
+      "sha256": "48ea2b7bcff061ad486ac7a71f6febc4bd24081615da57ea2b74835ee5695648",
+      "viewport": {
+        "width": 1200,
+        "height": 820
+      },
+      "steps": 24,
+      "position": "top",
+      "toc": false,
+      "phases": [
+        {
+          "variant": "baseline",
+          "inputs": 24,
+          "elapsed": 547.0999999996275,
+          "p50": 16.700000000000045,
+          "p95": 33.399999999999864,
+          "max": 33.40000000000009,
+          "longTasks": [],
+          "styleMs": 268.749,
+          "layoutMs": 140.952,
+          "layoutCount": 23,
+          "styleCount": 23,
+          "rendererCpuSeconds": 0.6431800000000001,
+          "heapMiB": 14.956172943115234,
+          "workingSetSumMiB": 698.90625,
+          "chunks": 0,
+          "retained": true,
+          "finalValue": "100",
+          "gpuSampleCount": 3,
+          "gpuPeakPercent": 7,
+          "gpuMeanPercent": 7,
+          "followup": {
+            "settleMs": 460.1000000014901,
+            "jumpMs": 33.19999999925494,
+            "syncMs": 266.69999999925494,
+            "scrollY": 1300,
+            "settleFrames": {
+              "p95": 16.799999999999955,
+              "max": 16.799999999999955
+            },
+            "syncFrames": {
+              "p95": 16.800000000000182,
+              "max": 16.800000000000182
+            },
+            "longTasks": [],
+            "target": 309.453125,
+            "styleMs": 0,
+            "layoutMs": 0,
+            "scriptMs": 9.637999999999998
+          }
+        },
+        {
+          "variant": "current",
+          "inputs": 24,
+          "elapsed": 404.2999999988824,
+          "p50": 16.699999999999818,
+          "p95": 16.799999999999955,
+          "max": 16.899999999999864,
+          "longTasks": [],
+          "styleMs": 18.678,
+          "layoutMs": 122.117,
+          "layoutCount": 23,
+          "styleCount": 22,
+          "rendererCpuSeconds": 0.2688069999999999,
+          "heapMiB": 15.305648803710938,
+          "workingSetSumMiB": 649.16796875,
+          "chunks": 0,
+          "retained": true,
+          "finalValue": "100",
+          "gpuSampleCount": 2,
+          "gpuPeakPercent": 22,
+          "gpuMeanPercent": 22,
+          "followup": {
+            "settleMs": 462.90000000037253,
+            "jumpMs": 33.19999999925494,
+            "syncMs": 266.7000000011176,
+            "scrollY": 1300,
+            "settleFrames": {
+              "p95": 16.700000000000045,
+              "max": 16.700000000000045
+            },
+            "syncFrames": {
+              "p95": 16.799999999999727,
+              "max": 16.799999999999727
+            },
+            "longTasks": [],
+            "target": 309.453125,
+            "styleMs": 0,
+            "layoutMs": 0,
+            "scriptMs": 9.989999999999998
+          }
+        }
+      ]
+    },
+    {
+      "directory": ".git/preview-performance/final-long-middle-toc-24",
+      "node": "v24.19.0",
+      "browser": "156.0.8078.4",
+      "fixture": "long",
+      "characters": 638610,
+      "sha256": "6070cd875a6111a65da418b8f93750d5e039132474a54255ba365ae22f4158c5",
+      "viewport": {
+        "width": 1200,
+        "height": 820
+      },
+      "steps": 24,
+      "position": "middle",
+      "toc": true,
+      "phases": [
+        {
+          "variant": "baseline",
+          "inputs": 24,
+          "elapsed": 2952.5999999996275,
+          "p50": 133.29999999999973,
+          "p95": 149.9000000000001,
+          "max": 166.69999999999982,
+          "longTasks": [
+            115, 122, 117, 117, 120, 122, 125, 155, 126, 133, 123, 131, 127,
+            135, 128, 134, 125, 157, 122, 118, 115, 118, 114
+          ],
+          "styleMs": 1555.106,
+          "layoutMs": 655.3149999999999,
+          "layoutCount": 23,
+          "styleCount": 23,
+          "rendererCpuSeconds": 3.431095,
+          "heapMiB": 19.477603912353516,
+          "workingSetSumMiB": 1150.375,
+          "chunks": 0,
+          "retained": true,
+          "finalValue": "100",
+          "gpuSampleCount": 15,
+          "gpuPeakPercent": 23,
+          "gpuMeanPercent": 14,
+          "followup": {
+            "settleMs": 454.2999999988824,
+            "jumpMs": 33.20000000111759,
+            "headingTop": 54.734375,
+            "syncMs": 266.7999999988824,
+            "scrollY": 2888,
+            "settleFrames": {
+              "p95": 16.800000000000182,
+              "max": 16.800000000000182
+            },
+            "syncFrames": {
+              "p95": 16.700000000000728,
+              "max": 16.700000000000728
+            },
+            "longTasks": [],
+            "target": 315.515625,
+            "styleMs": 0,
+            "layoutMs": 0,
+            "scriptMs": 4.846000000000001
+          }
+        },
+        {
+          "variant": "current",
+          "inputs": 24,
+          "elapsed": 413,
+          "p50": 16.699999999999818,
+          "p95": 16.700000000000273,
+          "max": 16.700000000000273,
+          "longTasks": [],
+          "styleMs": 58.566,
+          "layoutMs": 43.015,
+          "layoutCount": 26,
+          "styleCount": 25,
+          "rendererCpuSeconds": 0.23721100000000006,
+          "heapMiB": 60.9836311340332,
+          "workingSetSumMiB": 854.22265625,
+          "chunks": 1000,
+          "retained": true,
+          "finalValue": "100",
+          "gpuSampleCount": 2,
+          "gpuPeakPercent": 21,
+          "gpuMeanPercent": 21,
+          "followup": {
+            "settleMs": 460.69999999925494,
+            "jumpMs": 33.40000000037253,
+            "headingTop": 55.109375,
+            "syncMs": 266.5,
+            "scrollY": 2888,
+            "settleFrames": {
+              "p95": 16.700000000000273,
+              "max": 16.700000000000273
+            },
+            "syncFrames": {
+              "p95": 16.800000000000182,
+              "max": 16.800000000000182
+            },
+            "longTasks": [],
+            "target": 315.515625,
+            "styleMs": 14.029999999999994,
+            "layoutMs": 11.451000000000002,
+            "scriptMs": 8.625999999999994
+          }
+        }
+      ]
+    },
+    {
+      "directory": ".git/preview-performance/final-short-duration",
+      "node": "v24.19.0",
+      "browser": "156.0.8078.4",
+      "fixture": "short",
+      "characters": 15990,
+      "sha256": "030f45c36824aa2273963ef9d68bd9707224f2a1222594b2dbeaf8b9afb9861f",
+      "viewport": {
+        "width": 1200,
+        "height": 820
+      },
+      "steps": 0,
+      "position": "top",
+      "toc": false,
+      "phases": [
+        {
+          "variant": "baseline",
+          "inputs": 182,
+          "elapsed": 3045.39999999851,
+          "p50": 16.699999999999818,
+          "p95": 16.799999999999727,
+          "max": 16.800000000000182,
+          "longTasks": [],
+          "styleMs": 425.007,
+          "layoutMs": 116.937,
+          "layoutCount": 181,
+          "styleCount": 181,
+          "rendererCpuSeconds": 1.2023139999999999,
+          "heapMiB": 14.74875259399414,
+          "workingSetSumMiB": 617.5703125,
+          "chunks": 0,
+          "retained": true,
+          "finalValue": "100",
+          "gpuSampleCount": 15,
+          "gpuPeakPercent": 19,
+          "gpuMeanPercent": 11.133333333333333,
+          "followup": {
+            "settleMs": 461.90000000037253,
+            "jumpMs": 33.29999999888241,
+            "headingTop": 55.328125,
+            "syncMs": 266.6000000014901,
+            "scrollY": 2453,
+            "settleFrames": {
+              "p95": 16.800000000000182,
+              "max": 16.800000000000182
+            },
+            "syncFrames": {
+              "p95": 16.700000000000728,
+              "max": 16.700000000000728
+            },
+            "longTasks": [],
+            "target": 315.421875,
+            "styleMs": 0,
+            "layoutMs": 0,
+            "scriptMs": 4.9140000000000015
+          }
+        },
+        {
+          "variant": "current",
+          "inputs": 182,
+          "elapsed": 3039.2999999988824,
+          "p50": 16.699999999999818,
+          "p95": 16.800000000000182,
+          "max": 16.90000000000009,
+          "longTasks": [],
+          "styleMs": 72.976,
+          "layoutMs": 132.22400000000002,
+          "layoutCount": 181,
+          "styleCount": 180,
+          "rendererCpuSeconds": 0.801727,
+          "heapMiB": 14.781681060791016,
+          "workingSetSumMiB": 627.640625,
+          "chunks": 0,
+          "retained": true,
+          "finalValue": "100",
+          "gpuSampleCount": 15,
+          "gpuPeakPercent": 33,
+          "gpuMeanPercent": 31.733333333333334,
+          "followup": {
+            "settleMs": 462.5,
+            "jumpMs": 33.40000000037253,
+            "headingTop": 55.328125,
+            "syncMs": 266.59999999962747,
+            "scrollY": 2453,
+            "settleFrames": {
+              "p95": 16.800000000000182,
+              "max": 16.800000000000182
+            },
+            "syncFrames": {
+              "p95": 16.900000000000546,
+              "max": 16.900000000000546
+            },
+            "longTasks": [],
+            "target": 315.421875,
+            "styleMs": 0,
+            "layoutMs": 0,
+            "scriptMs": 5.802000000000001
+          }
+        }
+      ]
+    },
+    {
+      "directory": ".git/preview-performance/final-long-duration-serial",
+      "node": "v24.19.0",
+      "browser": "156.0.8078.4",
+      "fixture": "long",
+      "characters": 638610,
+      "sha256": "6070cd875a6111a65da418b8f93750d5e039132474a54255ba365ae22f4158c5",
+      "viewport": {
+        "width": 1200,
+        "height": 820
+      },
+      "steps": 0,
+      "position": "top",
+      "toc": false,
+      "phases": [
+        {
+          "variant": "baseline",
+          "inputs": 26,
+          "elapsed": 3044.300000000745,
+          "p50": 116.70000000000027,
+          "p95": 149.9000000000001,
+          "max": 150,
+          "longTasks": [
+            140, 145, 117, 120, 112, 119, 117, 132, 125, 125, 122, 127, 147,
+            129, 118, 116, 113, 111, 114, 115, 113, 141, 119, 117
+          ],
+          "styleMs": 1594.7450000000001,
+          "layoutMs": 679.0169999999999,
+          "layoutCount": 25,
+          "styleCount": 25,
+          "rendererCpuSeconds": 3.7396429999999996,
+          "heapMiB": 16.572288513183594,
+          "workingSetSumMiB": 1189.59765625,
+          "chunks": 0,
+          "retained": true,
+          "finalValue": "100",
+          "gpuSampleCount": 15,
+          "gpuPeakPercent": 26,
+          "gpuMeanPercent": 15.666666666666666,
+          "followup": {
+            "settleMs": 450.59999999962747,
+            "jumpMs": 83.59999999962747,
+            "headingTop": 54.734375,
+            "syncMs": 266.2000000011176,
+            "scrollY": 2453,
+            "settleFrames": {
+              "p95": 16.800000000000182,
+              "max": 34.30000000000018
+            },
+            "syncFrames": {
+              "p95": 16.900000000000546,
+              "max": 16.900000000000546
+            },
+            "longTasks": [59],
+            "target": 315.421875,
+            "styleMs": 0,
+            "layoutMs": 0,
+            "scriptMs": 62.461
+          }
+        },
+        {
+          "variant": "current",
+          "inputs": 182,
+          "elapsed": 3043.89999999851,
+          "p50": 16.699999999999818,
+          "p95": 16.800000000000182,
+          "max": 16.90000000000009,
+          "longTasks": [],
+          "styleMs": 417.031,
+          "layoutMs": 290.86699999999996,
+          "layoutCount": 185,
+          "styleCount": 184,
+          "rendererCpuSeconds": 1.5579649999999998,
+          "heapMiB": 16.827213287353516,
+          "workingSetSumMiB": 934.94921875,
+          "chunks": 1000,
+          "retained": true,
+          "finalValue": "100",
+          "gpuSampleCount": 14,
+          "gpuPeakPercent": 34,
+          "gpuMeanPercent": 28.357142857142858,
+          "followup": {
+            "settleMs": 458.5,
+            "jumpMs": 81.5,
+            "headingTop": 55.203125,
+            "syncMs": 268.40000000037253,
+            "scrollY": 2453,
+            "settleFrames": {
+              "p95": 16.700000000000728,
+              "max": 16.800000000000182
+            },
+            "syncFrames": {
+              "p95": 16.700000000000728,
+              "max": 16.700000000000728
+            },
+            "longTasks": [64],
+            "target": 315.421875,
+            "styleMs": 9.900999999999993,
+            "layoutMs": 9.566999999999993,
+            "scriptMs": 65.81899999999999
+          }
+        }
+      ]
+    }
+  ],
+  "native": {
+    "ready": true,
+    "completed": 2,
+    "version": "1.150.0",
+    "node": "v24.22.3",
+    "measured": {
+      "inputs": 24,
+      "elapsed": 389.80000000074506,
+      "p50": 16.699999999999818,
+      "p95": 16.800000000000182,
+      "max": 16.90000000000009,
+      "replacements": 0,
+      "retained": true,
+      "width": "63",
+      "chunks": 1000,
+      "viewport": {
+        "width": 426,
+        "height": 703
+      },
+      "messages": ["updateReadingPreferences"]
+    },
+    "multiViewMeasured": {
+      "elapsed": 392.3999999985099,
+      "p95": 16.700000000000045,
+      "max": 16.799999999999955,
+      "inputs": 24
+    },
+    "previewCount": 3,
+    "syncedWidth": 71,
+    "directory": "E:\\Code Base\\md-reader\\.git\\preview-performance\\native-2026-12-11T10-53-39-558Z"
+  }
+}

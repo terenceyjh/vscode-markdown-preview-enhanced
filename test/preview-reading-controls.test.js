@@ -80,6 +80,7 @@ suite('preview reading preferences', function () {
     assert.ok(head.includes('data-font-size="18"'));
     assert.ok(head.includes('/media/reading-controls.css'));
     assert.ok(head.includes('/media/reading-controls.js'));
+    assert.ok(head.includes('/media/preview-layout.js'));
     assert.ok(head.includes('&quot;toolbar&quot;'));
   });
 });

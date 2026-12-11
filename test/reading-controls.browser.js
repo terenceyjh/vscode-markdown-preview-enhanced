@@ -80,6 +80,7 @@ async function main() {
       config: { sourceUri: pathToFileURL(sourcePath).href, isVSCode: true },
       vscodePreviewPanel: null,
       head: `<link rel="stylesheet" href="${media('reading-controls.css')}">
+        <script defer src="${media('preview-layout.js')}"></script>
         <link rel="stylesheet" href="${media('lightbox.css')}">
         <script id="mpe-lightbox-script" defer src="${media('lightbox.js')}"></script>
         <script>
@@ -303,6 +304,7 @@ async function main() {
     }
     await testTableOfContents(page, engine, sourcePath);
     await testImageViewer(page, preview);
+    await testDeferredLayout(page, engine, sourcePath);
     // Presentation documents skip the toolbar entirely.
     await page.setContent(
       '<!doctype html><body data-presentation-mode><script id="mpe-reading-controls-script"></script></body>',
@@ -321,6 +323,209 @@ async function main() {
     }
     fs.rmSync(tempDir, { recursive: true, force: true });
   }
+}
+
+async function testDeferredLayout(page, engine, sourcePath) {
+  const markdown =
+    Array.from(
+      { length: 100 },
+      (_, i) =>
+        `## Chapter ${i}\n\nBlock ${i}. ${'换行与阅读锚点 testing text with **bold** and \\`code\\`. '.repeat(14)}\n\n` +
+        `Another independent paragraph ${i}. ${'More text. '.repeat(30)}\n\n`,
+    ).join('') +
+    '\n| A | B |\n| --- | --- |\n| one | two |\n\n1. first\n2. second\n\n> quote\n';
+  const { html, tocHTML } = await engine.parseMD(markdown, {
+    isForPreview: true,
+  });
+  await page.evaluate(
+    (data) => {
+      window.dispatchEvent(
+        new MessageEvent('message', { data: { command: 'resetZoom' } }),
+      );
+      window.dispatchEvent(new MessageEvent('message', { data }));
+    },
+    {
+      command: 'updateHtml',
+      sourceUri: pathToFileURL(sourcePath).href,
+      sourceScheme: 'file',
+      markdown,
+      html,
+      tocHTML,
+      totalLineCount: markdown.split('\n').length,
+      yamlConfig: {},
+    },
+  );
+  await page.waitForFunction(
+    () => document.querySelectorAll('.mpe-layout-block').length >= 200,
+  );
+  await page.waitForTimeout(100);
+  const initial = await page.evaluate(() => {
+    const preview = document.querySelector('.crossnote[data-for="preview"]');
+    window.layoutOriginalNodes = Array.from(preview.childNodes);
+    return {
+      deferred: Array.from(preview.querySelectorAll('p')).filter((p) =>
+        window.mpePreviewLayout.isDeferred(p),
+      ).length,
+      count: preview.querySelectorAll('p').length,
+    };
+  });
+  assert(initial.deferred > initial.count / 2, JSON.stringify(initial));
+  assert.equal(
+    await page.locator('.crossnote[data-for="preview"] > table').count(),
+    1,
+  );
+  assert.equal(
+    await page.locator('.crossnote[data-for="preview"] > ol > li').count(),
+    2,
+  );
+
+  const batched = await page.evaluate(async () => {
+    const original = CSSStyleDeclaration.prototype.setProperty;
+    let writes = 0;
+    CSSStyleDeclaration.prototype.setProperty = function (
+      key,
+      value,
+      priority,
+    ) {
+      if (key === 'width') writes++;
+      return original.call(this, key, value, priority);
+    };
+    const slider = document.getElementById('mpe-reading-width-slider');
+    for (const width of [60, 40, 65]) {
+      slider.value = String(width);
+      slider.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+    await new Promise(requestAnimationFrame);
+    await new Promise(requestAnimationFrame);
+    const beforeEcho = writes;
+    window.dispatchEvent(
+      new MessageEvent('message', {
+        data: {
+          command: 'updateReadingPreferences',
+          preferences: { width: 65 },
+        },
+      }),
+    );
+    const echoWrites = writes - beforeEcho;
+    CSSStyleDeclaration.prototype.setProperty = original;
+    return {
+      writes: beforeEcho,
+      echoWrites,
+      width: document.getElementById('mpe-reading-width').value,
+    };
+  });
+  assert.deepEqual(batched, { writes: 1, echoWrites: 0, width: '65' });
+  const finalCommit = await page.evaluate(() => {
+    const slider = document.getElementById('mpe-reading-width-slider');
+    slider.value = '66';
+    slider.dispatchEvent(new Event('input', { bubbles: true }));
+    window.dispatchEvent(new Event('pagehide'));
+    return window.recordedMessages
+      .filter((m) => m.command === 'setPreviewReadingPreferences')
+      .at(-1).args[0].width;
+  });
+  assert.equal(finalCommit, 66, 'pagehide flushes the latest pending frame');
+  assert(
+    await page.evaluate(() =>
+      window.layoutOriginalNodes.every(
+        (n, i) =>
+          document.querySelector('.crossnote[data-for="preview"]').childNodes[
+            i
+          ] === n,
+      ),
+    ),
+    'reading updates preserve every original node',
+  );
+
+  await page
+    .locator('.crossnote[data-for="preview"] > p')
+    .nth(100)
+    .evaluate((p) => p.scrollIntoView());
+  await page.waitForTimeout(100);
+  const anchorDelta = await page.evaluate(async () => {
+    const preview = document.querySelector('.crossnote[data-for="preview"]');
+    const box = preview.getBoundingClientRect();
+    const y =
+      document.querySelector('.mpe-reading-controls').getBoundingClientRect()
+        .bottom + 32;
+    const range = document.caretRangeFromPoint(box.left + box.width / 2, y);
+    const before = range.getBoundingClientRect().top;
+    const slider = document.getElementById('mpe-reading-width-slider');
+    slider.value = '45';
+    slider.dispatchEvent(new Event('input', { bubbles: true }));
+    await new Promise(requestAnimationFrame);
+    await new Promise(requestAnimationFrame);
+    await new Promise(requestAnimationFrame);
+    return range.getBoundingClientRect().top - before;
+  });
+  assert(
+    Math.abs(anchorDelta) < 3,
+    'middle text anchor drifted ' + anchorDelta + 'px',
+  );
+
+  const toggle = page.locator('#mpe-reading-toc');
+  if ((await toggle.getAttribute('aria-expanded')) !== 'true')
+    await toggle.click();
+  await page
+    .getByRole('navigation')
+    .getByRole('link', { name: 'Chapter 80', exact: true })
+    .click();
+  await page.waitForTimeout(100);
+  const headingTop = await page
+    .getByRole('heading', { name: 'Chapter 80', exact: true })
+    .evaluate((h) => h.getBoundingClientRect().top);
+  assert(
+    headingTop >= 43 && headingTop < 120,
+    'deferred TOC target top=' + headingTop,
+  );
+  const sourceTarget = await page
+    .locator('.crossnote[data-for="preview"] > p')
+    .nth(60)
+    .getAttribute('data-source-line');
+  await page.evaluate(
+    (line) =>
+      window.dispatchEvent(
+        new MessageEvent('message', {
+          data: {
+            command: 'changeTextEditorSelection',
+            line: Number(line) - 1,
+            character: 2,
+            topRatio: 0.4,
+            forced: true,
+          },
+        }),
+      ),
+    sourceTarget,
+  );
+  await page.waitForTimeout(280);
+  const sourceTop = await page
+    .locator('.crossnote[data-for="preview"] > p')
+    .nth(60)
+    .evaluate((p) => p.getBoundingClientRect().top);
+  assert(sourceTop > 150 && sourceTop < 450, 'source target top=' + sourceTop);
+  await page.mouse.move(400, 400);
+  await page.mouse.wheel(0, 20000);
+  await page.waitForTimeout(100);
+  assert(
+    await page.evaluate(() => {
+      const preview = document.querySelector('.crossnote[data-for="preview"]');
+      const box = preview.getBoundingClientRect();
+      const target = document.elementFromPoint(box.left + box.width / 2, 400);
+      return (
+        !!target && preview.contains(target) && !!target.textContent.trim()
+      );
+    }),
+    'fast scrolling must reveal text in the destination viewport',
+  );
+  await page.emulateMedia({ media: 'print' });
+  assert.equal(
+    await page
+      .locator('.mpe-layout-block')
+      .last()
+      .evaluate((p) => getComputedStyle(p).contentVisibility),
+    'visible',
+  );
+  await page.emulateMedia({ media: 'screen' });
 }
 
 async function testTableOfContents(page, engine, sourcePath) {
