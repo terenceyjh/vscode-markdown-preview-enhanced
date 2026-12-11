@@ -17,6 +17,30 @@
   var saveTimer;
   var pendingChanges = {};
   var draftInputs = new WeakSet();
+  var applyFrame;
+  var previewTarget;
+  // Screen-only declarations leave print/export on Crossnote's own styles.
+  var readingStyle = document.createElement('style');
+  readingStyle.media = 'screen';
+  document.head.appendChild(readingStyle);
+  readingStyle.sheet.insertRule(
+    'body.mpe-has-reading-controls:not([data-presentation-mode]) ' +
+      '.crossnote[data-for="preview"] {}',
+  );
+  var previewRule = readingStyle.sheet.cssRules[0];
+
+  function styleIfChanged(node, key, value) {
+    if (node.style.getPropertyValue(key) !== value) {
+      node.style.setProperty(key, value, 'important');
+    }
+  }
+
+  function valueIfChanged(input, value) {
+    value = String(value);
+    if (input.value !== value) {
+      input.value = value;
+    }
+  }
 
   function element(tag, className, text) {
     var node = document.createElement(tag);
@@ -214,6 +238,7 @@
     toc.disabled = !nativeTocButton();
     toc.setAttribute('aria-expanded', String(expanded));
     toc.title = expanded ? labels.hideToc : labels.showToc;
+    apply();
     var sidebar = document.querySelector('.md-sidebar-toc');
     if (sidebar) {
       sidebar.id = 'mpe-preview-toc';
@@ -262,11 +287,14 @@
     }
   });
 
-  var toolbarResize = new ResizeObserver(function () {
-    document.documentElement.style.setProperty(
-      '--mpe-reading-toolbar-height',
-      toolbar.getBoundingClientRect().height + 'px',
-    );
+  var toolbarResize = new ResizeObserver(function (entries) {
+    var entry = entries[0];
+    var height = entry.borderBoxSize && entry.borderBoxSize[0];
+    var value = (height ? height.blockSize : toolbar.offsetHeight) + 'px';
+    var rootStyle = document.documentElement.style;
+    if (rootStyle.getPropertyValue('--mpe-reading-toolbar-height') !== value) {
+      rootStyle.setProperty('--mpe-reading-toolbar-height', value);
+    }
   });
   toolbarResize.observe(toolbar);
 
@@ -275,7 +303,12 @@
     // its first commit can happen after this deferred script and remove any
     // children inserted early. Wait for the preview, and reattach after a
     // root replacement without observing the Markdown's entire subtree.
-    if (document.querySelector('.crossnote[data-for="preview"]')) {
+    var preview = document.querySelector('.crossnote[data-for="preview"]');
+    if (preview) {
+      if (previewTarget !== preview) {
+        previewTarget = preview;
+        apply();
+      }
       if (toolbar.parentNode !== document.body) {
         document.body.prepend(toolbar);
       }
@@ -293,28 +326,53 @@
   });
   mount();
 
-  function apply(preserveDraft) {
-    document.documentElement.style.setProperty(
-      '--mpe-reading-ratio',
-      String(preferences.width / 100),
-    );
-    document.documentElement.style.setProperty(
-      '--mpe-reading-font-size',
-      preferences.fontSize + 'px',
-    );
-    slider.value = String(preferences.width);
-    slider.setAttribute('aria-valuetext', preferences.width + '%');
-    if (!preserveDraft || !draftInputs.has(widthInput)) {
-      widthInput.value = String(preferences.width);
+  function scheduleApply() {
+    if (!applyFrame) {
+      applyFrame = requestAnimationFrame(apply);
     }
-    if (!preserveDraft || !draftInputs.has(fontInput)) {
-      fontInput.value = String(preferences.fontSize);
+  }
+
+  function apply() {
+    cancelAnimationFrame(applyFrame);
+    applyFrame = 0;
+    if (previewTarget) {
+      // Literal values on the preview avoid invalidating inherited custom
+      // properties on every descendant. No geometry reads between writes.
+      var ratio = preferences.width / 100;
+      var sidebar = document.body.classList.contains('show-sidebar-toc');
+      var available = '(100% - var(--sidebar-toc-width, 280px))';
+      styleIfChanged(
+        previewRule,
+        'width',
+        sidebar
+          ? 'calc(' + available + ' * ' + ratio + ')'
+          : preferences.width + '%',
+      );
+      styleIfChanged(
+        previewRule,
+        'margin-left',
+        sidebar ? 'calc(' + available + ' * ' + (1 - ratio) / 2 + ')' : 'auto',
+      );
+      styleIfChanged(previewRule, 'margin-right', sidebar ? '0px' : 'auto');
+      styleIfChanged(previewRule, 'font-size', preferences.fontSize + 'px');
+    }
+    valueIfChanged(slider, preferences.width);
+    var valueText = preferences.width + '%';
+    if (slider.getAttribute('aria-valuetext') !== valueText) {
+      slider.setAttribute('aria-valuetext', valueText);
+    }
+    if (!draftInputs.has(widthInput)) {
+      valueIfChanged(widthInput, preferences.width);
+    }
+    if (!draftInputs.has(fontInput)) {
+      valueIfChanged(fontInput, preferences.fontSize);
     }
     decrease.disabled = preferences.fontSize <= 8;
     increase.disabled = preferences.fontSize >= 48;
   }
 
   function save() {
+    apply();
     clearTimeout(saveTimer);
     if (api && Object.keys(pendingChanges).length) {
       api.postMessage({
@@ -329,9 +387,12 @@
     if (Number.isFinite(value)) {
       var min = key === 'width' ? 20 : 8;
       var max = key === 'width' ? 100 : 48;
-      preferences[key] = Math.min(max, Math.max(min, Math.round(value)));
-      pendingChanges[key] = preferences[key];
-      apply();
+      var next = Math.min(max, Math.max(min, Math.round(value)));
+      if (preferences[key] !== next) {
+        preferences[key] = next;
+        pendingChanges[key] = next;
+      }
+      scheduleApply();
       clearTimeout(saveTimer);
       if (commit) {
         save();
@@ -406,7 +467,7 @@
           );
         }
       });
-      apply(true);
+      apply();
     }
   });
   window.addEventListener('pagehide', save);

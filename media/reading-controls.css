@@ -120,23 +120,7 @@
   body.mpe-has-reading-controls:not([data-presentation-mode])
     .crossnote[data-for='preview'] {
     box-sizing: border-box;
-    width: calc(100% * var(--mpe-reading-ratio, 1)) !important;
     max-width: none !important;
-    margin-right: auto !important;
-    margin-left: auto !important;
-    font-size: var(--mpe-reading-font-size, 16px) !important;
-  }
-
-  body.mpe-has-reading-controls.show-sidebar-toc:not([data-presentation-mode])
-    .crossnote[data-for='preview'] {
-    width: calc(
-      (100% - var(--sidebar-toc-width, 280px)) * var(--mpe-reading-ratio, 1)
-    ) !important;
-    margin-left: calc(
-      (100% - var(--sidebar-toc-width, 280px)) *
-        (1 - var(--mpe-reading-ratio, 1)) / 2
-    ) !important;
-    margin-right: 0 !important;
   }
 }
 
