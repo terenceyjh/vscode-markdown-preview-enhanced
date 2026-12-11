@@ -8,6 +8,7 @@
  */
 const gulp = require('gulp');
 const fs = require('fs');
+const patchCrossnotePreview = require('./scripts/patch-crossnote-preview');
 
 gulp.task('clean-out', (cb) => {
   // Delete ./out folder
@@ -17,31 +18,43 @@ gulp.task('clean-out', (cb) => {
   cb();
 });
 
-gulp.task('copy-files', (cb) => {
+gulp.task('copy-files', async () => {
   // Delete ./crossnote directory
   if (fs.existsSync('./crossnote')) {
     fs.rmSync('./crossnote', { recursive: true });
   }
 
-  // Copy files (encoding: false prevents Gulp 5 from corrupting binary files like fonts)
-  gulp
-    .src('./node_modules/crossnote/out/dependencies/**/*', { encoding: false })
-    .pipe(gulp.dest('./crossnote/dependencies/'));
-  gulp
-    .src('./node_modules/crossnote/out/styles/**/*', { encoding: false })
-    .pipe(gulp.dest('./crossnote/styles/'));
-  gulp
-    .src('./node_modules/crossnote/out/webview/**/*', { encoding: false })
-    .pipe(gulp.dest('./crossnote/webview/'));
   // server-app is the browser app of `crossnote serve` and (from crossnote
   // 0.9.37 on) the shell of the standalone wiki that buildStandaloneWiki
   // embeds. Without it the server app opens as a blank page: the shell HTML
   // loads but its script 404s.
-  gulp
-    .src('./node_modules/crossnote/out/server-app/**/*', { encoding: false })
-    .pipe(gulp.dest('./crossnote/server-app/'));
+  // Await every copy before applying the checked adapter or bundling. This
+  // also prevents a later copy completion from overwriting the adaptation.
+  await Promise.all(
+    ['dependencies', 'styles', 'webview', 'server-app'].map(
+      (directory) =>
+        new Promise((resolve, reject) => {
+          gulp
+            .src(`./node_modules/crossnote/out/${directory}/**/*`, {
+              encoding: false,
+            })
+            .on('error', reject)
+            .pipe(gulp.dest(`./crossnote/${directory}/`))
+            .on('error', reject)
+            .on('end', resolve);
+        }),
+    ),
+  );
+  const previewPath = './crossnote/webview/preview.js';
+  fs.writeFileSync(
+    previewPath,
+    patchCrossnotePreview(
+      fs.readFileSync(previewPath, 'utf8'),
+      JSON.parse(
+        fs.readFileSync('./node_modules/crossnote/package.json', 'utf8'),
+      ).version,
+    ),
+  );
 
   console.log('Copy files done.');
-
-  cb();
 });

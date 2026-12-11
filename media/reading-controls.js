@@ -28,10 +28,13 @@
       '.crossnote[data-for="preview"] {}',
   );
   var previewRule = readingStyle.sheet.cssRules[0];
+  var styleValues = {};
+  var appliedGeometry;
 
   function styleIfChanged(node, key, value) {
-    if (node.style.getPropertyValue(key) !== value) {
+    if (styleValues[key] !== value) {
       node.style.setProperty(key, value, 'important');
+      styleValues[key] = value;
     }
   }
 
@@ -276,6 +279,9 @@
       event.preventDefault();
       event.stopPropagation();
       // scroll-margin-top accounts for a wrapped toolbar on narrow windows.
+      if (window.mpePreviewLayout) {
+        window.mpePreviewLayout.prepareTarget(heading);
+      }
       heading.scrollIntoView({ block: 'start' });
     }
   }
@@ -340,6 +346,13 @@
       // properties on every descendant. No geometry reads between writes.
       var ratio = preferences.width / 100;
       var sidebar = document.body.classList.contains('show-sidebar-toc');
+      var geometry = [preferences.width, preferences.fontSize, sidebar].join(
+        ':',
+      );
+      var layout = window.mpePreviewLayout;
+      if (geometry !== appliedGeometry && layout) {
+        layout.beforeChange();
+      }
       var available = '(100% - var(--sidebar-toc-width, 280px))';
       styleIfChanged(
         previewRule,
@@ -355,6 +368,10 @@
       );
       styleIfChanged(previewRule, 'margin-right', sidebar ? '0px' : 'auto');
       styleIfChanged(previewRule, 'font-size', preferences.fontSize + 'px');
+      if (geometry !== appliedGeometry && layout) {
+        layout.afterChange();
+      }
+      appliedGeometry = geometry;
     }
     valueIfChanged(slider, preferences.width);
     var valueText = preferences.width + '%';

@@ -94,6 +94,15 @@
 }
 
 @media screen {
+  .crossnote[data-for='preview'] > .mpe-layout-block {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 200px;
+  }
+
+  .crossnote[data-for='preview'] > .mpe-layout-ready {
+    content-visibility: visible;
+  }
+
   body.mpe-has-reading-controls .topbar {
     top: var(--mpe-reading-toolbar-height, 43px);
     right: 0;

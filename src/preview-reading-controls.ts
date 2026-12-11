@@ -69,6 +69,7 @@ export function getReadingControlsHead(
   const escapeAttribute = (value: string) =>
     value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
   return `<link rel="stylesheet" href="${resource('reading-controls.css')}">
+    <script defer src="${resource('preview-layout.js')}"></script>
     <script id="mpe-reading-controls-script" defer src="${resource('reading-controls.js')}"
       data-width="${preferences.width}" data-font-size="${preferences.fontSize}"
       data-labels="${escapeAttribute(JSON.stringify(labels))}"></script>`;
