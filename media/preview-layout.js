@@ -3,7 +3,9 @@
 
   if (
     document.body.hasAttribute('data-presentation-mode') ||
-    !CSS.supports('content-visibility', 'auto')
+    !CSS.supports('content-visibility', 'auto') ||
+    !('oncontentvisibilityautostatechange' in document.documentElement) ||
+    !window.mpePreviewLayoutAdapter
   ) {
     return;
   }
@@ -22,6 +24,8 @@
   var anchorFrame;
   var anchor;
   var generation = 0;
+  var navigationFrame;
+  var navigationStyle;
   var contentObserver = new MutationObserver(connect);
   var resizeObserver = new ResizeObserver(function () {
     mapCache = null;
@@ -306,12 +310,41 @@
     mapCache = null;
   }
 
+  function scrollTo(target, position) {
+    if (target !== preview || !blocks.length) {
+      return false;
+    }
+    // Crossnote's animated source scroll visits many intermediate regions.
+    // Their intrinsic placeholders can move the native scroll anchor back
+    // toward the departure point. Jump to the prepared destination directly.
+    var style = document.documentElement.style;
+    if (!navigationStyle) {
+      navigationStyle = {
+        anchor: style.overflowAnchor,
+        behavior: style.scrollBehavior,
+      };
+    }
+    cancelAnimationFrame(navigationFrame);
+    style.overflowAnchor = 'none';
+    style.scrollBehavior = 'auto';
+    window.scrollTo(0, position);
+    navigationFrame = requestAnimationFrame(function () {
+      navigationFrame = requestAnimationFrame(function () {
+        style.overflowAnchor = navigationStyle.anchor;
+        style.scrollBehavior = navigationStyle.behavior;
+        navigationStyle = null;
+      });
+    });
+    return true;
+  }
+
   window.mpePreviewLayout = {
     beforeChange: beforeChange,
     afterChange: afterChange,
     lineMap: lineMap,
     prepareLine: prepareLine,
     prepareTarget: prepareTarget,
+    scrollTo: scrollTo,
     isDeferred: function (node) {
       var record = recordFor(node);
       return !!record && record.skipped && !warm.has(record);

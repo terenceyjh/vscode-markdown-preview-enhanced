@@ -3,7 +3,7 @@
 const { createHash } = require('crypto');
 
 // Reproducible adapter for the exact published dependency. Do not edit the
-// generated crossnote/ directory. A dependency update must review these four
+// generated crossnote/ directory. A dependency update must review these five
 // integration points and the source-map/navigation browser regressions.
 module.exports = function patchCrossnotePreview(source, version) {
   const expected =
@@ -17,6 +17,10 @@ module.exports = function patchCrossnotePreview(source, version) {
     );
   }
   const changes = [
+    [
+      'de=(0,q1.useCallback)(f1=>{',
+      'de=(0,q1.useCallback)(f1=>{if(window.mpePreviewLayout?.scrollTo(A.current,f1)){r.current=Date.now()+500,H.current=!0,requestAnimationFrame(()=>{H.current=!1});return}',
+    ],
     [
       'Wn=(0,q1.useCallback)(()=>{',
       'Wn=(0,q1.useCallback)(()=>{if(window.mpePreviewLayout){let map=window.mpePreviewLayout.lineMap(A.current,i.current);if(map)return map}',
@@ -40,5 +44,5 @@ module.exports = function patchCrossnotePreview(source, version) {
     }
     source = source.replace(before, after);
   }
-  return source;
+  return 'window.mpePreviewLayoutAdapter = true;\n' + source;
 };
